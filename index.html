@@ -101,8 +101,8 @@
   <!-- ここから c-4 -->
   <!-- ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● -->
   <style>
-    .modal { position: fixed; inset: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 999; }
-    .room-modal-body { width: 97vw; max-width: 1400px; height: 95vh; display: flex; flex-direction: column; background: #f0f7ff; border-radius: 18px; padding: 12px 16px; box-shadow: 0 22px 50px rgba(0,0,0,0.45); border: 2.5px solid #3182ce; }
+    .modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 999; }
+    .room-modal-body { width: 96%; max-width: 1400px; height: 95vh; display: flex; flex-direction: column; background: #f0f7ff; border-radius: 18px; padding: 12px 16px; box-shadow: 0 22px 50px rgba(0,0,0,0.45); border: 2.5px solid #3182ce; }
     .room-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 2px solid #bee3f8; flex-shrink: 0; flex-wrap: wrap; }
     .room-pt-banner { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 900; color: #1a365d; flex-wrap: wrap; }
     .room-3cols { display: grid; grid-template-columns: 1fr 1.65fr 0.85fr; gap: 12px; flex: 1; min-height: 0; margin-top: 10px; }
@@ -121,11 +121,7 @@
     .tooth-btn { padding: 6px 0; font-size: 11.5px; font-weight: bold; border: 1px solid #cbd5e0; background: #fff; border-radius: 5px; cursor: pointer; text-align: center; }
     .tooth-btn.active { background: #3182ce; color: #fff; border-color: #1a365d; }
     .tooth-mid { border-right: 2px solid #2d3748 !important; }
-
-
-
-
-        .tx-work-grid { display: grid; grid-template-columns: 124px 1.35fr 1fr; gap: 8px; align-items: stretch; }
+    .tx-work-grid { display: grid; grid-template-columns: 124px 1.35fr 1fr; gap: 8px; align-items: stretch; }
     @media (max-width: 720px) { .tx-work-grid { grid-template-columns: 1fr; } }
     .cat-col { display: flex; flex-direction: column; gap: 4px; background: #edf2f7; padding: 6px; border-radius: 9px; border: 1px solid #cbd5e0; }
     .tab-btn { width: 100%; text-align: left; padding: 6px 8px; font-size: 12px; font-weight: bold; border-radius: 7px; border: 1px solid #cbd5e0; background: #fff; cursor: pointer; white-space: nowrap; }
@@ -152,7 +148,6 @@
     .auth-box { width: 100%; max-width: 380px; background: #f0f7ff; border-radius: 20px; padding: 22px; text-align: center; box-shadow: 0 16px 36px rgba(0,0,0,0.3); }
   </style>
 </head>
-
 
 
 
@@ -190,11 +185,10 @@
 
     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px; flex-shrink:0;">
       <div style="width:90px;"></div>
-      <div style="font-size:11px; color:#5a7594; font-weight:bold;">Ver.1.2.0　© 2026 Fukui Dental Clinic. All Rights Reserved.</div>
+      <div style="font-size:11px; color:#5a7594; font-weight:bold;">Ver.1.2.1　© 2026 Fukui Dental Clinic. All Rights Reserved.</div>
       <button type="button" class="btn" style="padding:3px 8px; font-size:11px;" onclick="openClinicReauth()">🔑 再認証</button>
     </div>
   </div>
-
 
 
 
@@ -490,7 +484,10 @@
       var wr = wrap.getBoundingClientRect(), st = wrap.scrollTop, sl = wrap.scrollLeft;
       ov.style.width = tbl.offsetWidth + "px"; ov.style.height = tbl.offsetHeight + "px";
       var drLanes = ["DR1","DR2","DR3"], colBox = {}, ths = tbl.querySelectorAll("thead th");
-      drLanes.forEach(function(ln, idx){ if (ths[idx+1]) { var r = ths[idx+1].getBoundingClientRect(); colBox[ln] = { left: r.left - wr.left + sl, width: r.width }; } });
+      drLanes.forEach(function(ln, idx){
+        var th = ths[idx + 1];
+        if (th) { var r = th.getBoundingClientRect(); colBox[ln] = { left: r.left - wr.left + sl, width: r.width }; }
+      });
       var rowTop = {}, rowBot = {};
       tbl.querySelectorAll("tbody tr[data-row-time]").forEach(function(tr){
         var t = tr.getAttribute("data-row-time"), r = tr.getBoundingClientRect();
@@ -503,7 +500,8 @@
         var items = appts.filter(function(a){ return a.lane === lane && rowTop[a.start_time] !== undefined; }).map(function(a) {
           var sIdx = slots.findIndex(function(s){ return s.time === a.start_time; });
           var eIdx = Math.min(slots.length - 1, sIdx + spanRows(a.duration) - 1);
-          return { appt: a, top: rowTop[slots[sIdx].time], height: Math.max(26, (rowBot[slots[eIdx].time] || 0) - rowTop[slots[sIdx].time]) };
+          var tPx = rowTop[slots[sIdx].time], bPx = rowBot[slots[eIdx].time];
+          return { appt: a, top: tPx, height: Math.max(26, (bPx !== undefined ? bPx - tPx : spanRows(a.duration) * 34)) };
         });
         items.forEach(function(it) {
           var a = it.appt, rn = String(a.note || "");
@@ -521,7 +519,6 @@
       ov.innerHTML = html;
     }
     window.addEventListener("resize", renderBoardOverlay);
-
     var PRESETS = {
       dh: [{ name: "メンテ", min: 30, dh: true }, { name: "メンテ", min: 45, dh: true }, { name: "メンテ", min: 60, dh: true }, { name: "F（フッ素）", min: 30, dh: true }, { name: "P検+SRP", min: 30, dh: true }, { name: "SRP", min: 30, dh: true }, { name: "+Sp", sub: true }, { name: "+F", sub: true }, { name: "+Hys", sub: true }, { name: "+シーラント", sub: true }],
       rct: [{ name: "抜髄", min: 30 }, { name: "除去・抜髄", min: 30 }, { name: "感根処", min: 30 }, { name: "RCT", min: 30 }, { name: "RCT②", min: 10 }, { name: "できればRCF", min: 30 }, { name: "CR", min: 30 }, { name: "C処", min: 30 }, { name: "ムシバ", min: 30 }, { name: "治療", min: 30 }, { name: "+Xp説明", sub: true }, { name: "+シンマ有", sub: true }],
@@ -553,7 +550,6 @@
       document.getElementById("tab-dec").style.display = isDeciduousMode ? "inline-block" : "none";
       initDentalGrid();
     }
-
     function maybeRollToNextPartSegment() {
       if (!currentSegmentHasTx) return;
       var el = document.getElementById("rm-next-tx"), curAll = el.value.trim();
