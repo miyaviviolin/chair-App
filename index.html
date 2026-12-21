@@ -32,9 +32,10 @@
   <!-- ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● -->
   <style>
     * { box-sizing: border-box; font-family: sans-serif; }
-    body { margin: 0; padding: 6px 8px; background: #ebf4ff; color: #1a365d; display: flex; justify-content: center; height: 100vh; overflow: hidden; touch-action: manipulation; }
-    .box { width: 100%; max-width: 1440px; height: calc(100vh - 12px); display: flex; flex-direction: column; background: #f0f7ff; border-radius: 18px; padding: 8px 12px; box-shadow: 8px 8px 16px #c3d5e8, -8px -8px 16px #ffffff; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 2px solid #bee3f8; flex-shrink: 0; }
+    html, body { margin: 0; padding: 0; background: #ebf4ff; color: #1a365d; min-height: 100%; overflow-y: auto; touch-action: manipulation; }
+    body { padding: 8px; display: flex; justify-content: center; }
+    .box { width: 100%; max-width: 1440px; display: flex; flex-direction: column; background: #f0f7ff; border-radius: 18px; padding: 10px 14px; box-shadow: 8px 8px 16px #c3d5e8, -8px -8px 16px #ffffff; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 2px solid #bee3f8; }
     .title-pill { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #2b6cb0, #1a365d); color: #fff; padding: 6px 14px; border-radius: 11px; font-size: 16px; font-weight: 900; }
     .date-pill { font-size: 18px; font-weight: 900; color: #1a365d; background: #fff; border: 2px solid #63b3ed; padding: 4px 12px; border-radius: 10px; }
     .btn { background: #ebf8ff; border: 1px solid #90cdf4; border-radius: 9px; padding: 6px 10px; font-weight: bold; color: #1a365d; cursor: pointer; font-size: 12px; white-space: nowrap; }
@@ -43,8 +44,8 @@
     .btn-primary { background: #3182ce !important; border-color: #2b6cb0 !important; color: #fff !important; }
     .btn-green { background: #319795 !important; border-color: #285e61 !important; color: #fff !important; }
     .btn-orange { background: #dd6b20 !important; border-color: #c05621 !important; color: #fff !important; }
-    .info-strip { display: flex; gap: 8px; margin-bottom: 6px; flex-shrink: 0; flex-wrap: wrap; }
-    .info-card { flex: 1; min-width: 260px; background: #ffffff; border: 1.5px solid #bee3f8; border-radius: 11px; padding: 6px 10px; max-height: 76px; overflow-y: auto; font-size: 12px; }
+    .info-strip { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .info-card { flex: 1; min-width: 260px; background: #ffffff; border: 1.5px solid #bee3f8; border-radius: 11px; padding: 6px 10px; max-height: 82px; overflow-y: auto; font-size: 12px; }
     .info-card.memo-card { border-color: #f6ad55; background: #fffbeb; }
     .info-card-title { font-size: 11px; font-weight: 900; color: #2b6cb0; margin-bottom: 3px; display: flex; justify-content: space-between; }
     .info-card.memo-card .info-card-title { color: #b7791f; }
@@ -53,17 +54,18 @@
     .leave-chip { display: inline-block; background: #fff5f5; color: #c53030; border: 1px solid #feb2b2; padding: 1px 7px; border-radius: 6px; font-size: 11px; font-weight: bold; margin: 1px 3px 1px 0; }
 
 
+  
 
   <!-- ここから c-3 -->
   <!-- ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● -->
   <style>
-    .board-wrap { flex: 1; width: 100%; overflow: auto; border-radius: 14px; background: #fff; box-shadow: inset 2px 2px 6px #cbd5e0; min-height: 0; position: relative; }
+    .board-wrap { width: 100%; border-radius: 14px; background: #fff; box-shadow: inset 2px 2px 6px #cbd5e0; overflow-x: auto; }
     table.board { width: 100%; border-collapse: collapse; table-layout: fixed; }
-    table.board th { position: sticky; top: 0; z-index: 15; padding: 7px 4px; font-size: 13px; border: 1px solid #cbd5e0; background: #edf2f7; }
+    table.board th { position: sticky; top: 0; z-index: 15; padding: 8px 4px; font-size: 13.5px; border: 1px solid #cbd5e0; background: #edf2f7; }
     table.board th.th-dr { background: #ebf8ff; color: #2b6cb0; }
     table.board th.th-sq { background: #fffaf0; color: #c05621; }
     table.board th.th-pr { background: #fff5f5; color: #c53030; }
-    table.board td { border: 1px solid #e2e8f0; padding: 2px; vertical-align: top; height: 34px; font-size: 12px; }
+    table.board td { border: 1px solid #cbd5e0; padding: 2px; vertical-align: top; height: 34px; font-size: 12px; }
     td.time-col { width: 58px; text-align: center; background: #f7fafc; vertical-align: middle; }
     td.time-00 { font-size: 13.5px; font-weight: 900; color: #1a365d; background: #edf2f7; }
     td.time-30 { font-size: 11.5px; font-weight: bold; color: #4a5568; }
@@ -71,28 +73,28 @@
     tr.line-00 td { border-top: 2px solid #94a3b8 !important; }
     tr.line-30 td { border-top: 1px solid #cbd5e0 !important; }
     tr.line-15 td { border-top: 1px dashed #e2e8f0 !important; }
-    tr.line-zone-sep td { border-top: 2px solid #718096 !important; }
+    tr.line-zone-sep td { border-top: 2.5px solid #4a5568 !important; }
     tr.zone-early td { background-color: #fffaf0; }
     tr.zone-lunch td { background-color: #f0fff4; }
-    tr.zone-break td { background: #e2e8f0 !important; height: 28px; font-weight: bold; color: #4a5568; font-size: 11px; vertical-align: middle; }
-    td.slot-off { background: #edf2f7 !important; color: #a0aec0; text-align: center; vertical-align: middle; cursor: not-allowed; font-size: 10.5px; }
-    #board-overlay { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 6; }
-    #board-overlay .appt-card { position: absolute; box-sizing: border-box; }
-    .appt-card { position: relative; z-index: 5; border-radius: 8px; padding: 4px 7px; font-size: 12px; line-height: 1.25; overflow: hidden; height: 100%; display: flex; flex-direction: column; justify-content: flex-start; user-select: none; }
+    tr.zone-break td { background: #e2e8f0 !important; height: 30px; font-weight: bold; color: #4a5568; font-size: 12px; vertical-align: middle; }
+    td.slot-off { background: #edf2f7 !important; color: #a0aec0; text-align: center; vertical-align: middle; font-size: 11px; }
+    .cell-flex { display: flex; gap: 3px; height: 100%; width: 100%; align-items: stretch; }
+    .appt-card { flex: 1; min-width: 0; border-radius: 8px; padding: 4px 7px; font-size: 12px; line-height: 1.25; overflow: hidden; height: 100%; display: flex; flex-direction: column; justify-content: flex-start; user-select: none; }
     .appt-dr { background: #bee3f8; border-left: 5px solid #2b6cb0; color: #1a365d; }
     .appt-dr-side { background: linear-gradient(to right, #bee3f8 0%, #bee3f8 85%, #3182ce 85%, #3182ce 100%) !important; border-left: 5px solid #2b6cb0; border-right: 1.5px solid #2b6cb0 !important; }
     .appt-sq { background: #feebc8; border-left: 5px solid #dd6b20; color: #652b19; margin-bottom: 2px; height: auto; }
     .appt-pr { background: #fed7d7; border-left: 5px solid #c53030; color: #742a2a; margin-bottom: 2px; height: auto; }
     .appt-caution { border: 2px solid #e53e3e !important; border-left: 6px solid #c53030 !important; }
     .appt-wait { opacity: 0.36 !important; pointer-events: none !important; filter: grayscale(25%); }
-    .appt-ready { pointer-events: auto !important; cursor: pointer !important; box-shadow: 0 3px 10px rgba(43, 108, 176, 0.28); outline: 2px solid #3182ce; }
+    .appt-ready { pointer-events: auto !important; cursor: pointer !important; box-shadow: 0 2px 7px rgba(43, 108, 176, 0.28); outline: 2px solid #3182ce; }
     .appt-ready:active { transform: scale(0.98); }
-    .appt-head { font-weight: 900; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.75); padding: 2px 5px; border-radius: 5px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; }
+    .appt-head { font-weight: 900; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.78); padding: 2px 5px; border-radius: 5px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; }
     .appt-tx { font-weight: bold; margin-top: auto; word-break: break-all; }
     .dental-sym { font-family: "MS Gothic", "Hiragino Kaku Gothic ProN", sans-serif; font-weight: 900; font-size: 14px; }
     .sq-row { display: flex; gap: 3px; }
     .sq-row .appt-sq { flex: 1; min-width: 0; }
 
+    
 
 
 
@@ -183,12 +185,14 @@
     <div id="status" style="color:#e53e3e; font-size:12px; font-weight:bold; text-align:center;"></div>
     <div class="board-wrap" id="board-wrap"></div>
 
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px; flex-shrink:0;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:4px;">
       <div style="width:90px;"></div>
-      <div style="font-size:11px; color:#5a7594; font-weight:bold;">Ver.1.2.1　© 2026 Fukui Dental Clinic. All Rights Reserved.</div>
-      <button type="button" class="btn" style="padding:3px 8px; font-size:11px;" onclick="openClinicReauth()">🔑 再認証</button>
+      <div style="font-size:11.5px; color:#5a7594; font-weight:bold;">Ver.1.3.0　© 2026 Fukui Dental Clinic. All Rights Reserved.</div>
+      <button type="button" class="btn" style="padding:4px 9px; font-size:11.5px;" onclick="openClinicReauth()">🔑 再認証</button>
     </div>
   </div>
+
+  
 
 
 
@@ -196,8 +200,8 @@
 
   <!-- ここから c-6 -->
   <!-- ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● -->
-  <div class="modal" id="room-modal">
-    <div class="room-modal-body">
+  <div class="modal" id="room-modal" style="position:fixed; top:0; left:0; right:0; bottom:0; width:100%; height:100%; background:rgba(15,23,42,0.75); z-index:99999; display:none; align-items:center; justify-content:center; padding:12px;">
+    <div class="room-modal-body" style="width:96%; max-width:1380px; height:94%; display:flex; flex-direction:column; background:#f0f7ff; border-radius:18px; padding:12px 16px; border:2.5px solid #3182ce;">
       <div class="room-head">
         <div class="room-pt-banner">
           <span style="background:#2b6cb0; color:#fff; padding:4px 12px; border-radius:8px; font-size:15px;" id="rm-lane-time">Dr1 09:00</span>
@@ -247,74 +251,7 @@
             <div class="dental-grid" id="lower-teeth"></div>
           </div>
 
-          <div class="tx-work-grid" style="flex:1;">
-            <div class="cat-col" id="cat-tabs">
-              <div style="font-size:11px; font-weight:900; color:#4a5568; text-align:center;">▼ 大項目</div>
-              <button type="button" class="tab-btn active" id="tab-pro" onclick="switchCat('pro', this)">👑 補綴・印象</button>
-              <button type="button" class="tab-btn" id="tab-rct" onclick="switchCat('rct', this)">🩺 根治・充填</button>
-              <button type="button" class="tab-btn" id="tab-surg" onclick="switchCat('surg', this)">🔪 外科</button>
-              <button type="button" class="tab-btn" id="tab-de" onclick="switchCat('de', this)">😁 義歯</button>
-              <button type="button" class="tab-btn" id="tab-tmj" onclick="switchCat('tmj', this)">🦴 TMJ</button>
-              <button type="button" class="tab-btn" id="tab-wh" onclick="switchCat('wh', this)">✨ W</button>
-              <button type="button" class="tab-btn" id="tab-dh" onclick="switchCat('dh', this)">🦷 DH処置</button>
-              <button type="button" class="tab-btn" id="tab-short" onclick="switchCat('short', this)">⏱️ 短時間</button>
-              <button type="button" class="tab-btn" id="tab-dec" style="display:none;" onclick="switchCat('dec', this)">🍼 乳歯処置</button>
-            </div>
-
-            <div class="mid-col">
-              <div class="sec-lbl" style="margin-bottom:6px;">
-                <span id="tx-step-lbl">▼ 中項目（処置選択）</span>
-                <button type="button" class="btn btn-orange" id="add-second-tx-btn" style="display:none; padding:2px 8px; font-size:11px;" onclick="startSecondTreatment()">＋ 治療追加</button>
-              </div>
-              <div id="preset-area" style="flex:1;"></div>
-            </div>
-
-            <div class="dec-col">
-              <div class="sec-lbl" style="color:#b7791f; margin:0;"><span>▼ 決定内容・自由入力</span></div>
-              <textarea id="rm-next-tx" rows="4" style="border-color:#f6ad55;" placeholder="処置を選択または直接入力" oninput="onTxManualInput()"></textarea>
-              <div class="sec-lbl" style="color:#2b6cb0; margin:2px 0 0;"><span>▼ 所要時間・次回担当</span></div>
-              <div class="dur-row" id="dur-btn-row">
-                <button type="button" class="dur-btn" data-min="10" onclick="setDuration(10)">10分</button>
-                <button type="button" class="dur-btn" data-min="15" onclick="setDuration(15)">15分</button>
-                <button type="button" class="dur-btn active" data-min="30" onclick="setDuration(30)">30分</button>
-                <button type="button" class="dur-btn" data-min="45" onclick="setDuration(45)">45分</button>
-                <button type="button" class="dur-btn" data-min="60" onclick="setDuration(60)">60分</button>
-              </div>
-              <select id="rm-next-role" style="padding:6px 8px; font-weight:bold;">
-                <option value="DR">👨‍⚕️ 次回：Dr枠</option>
-                <option value="DH">🦷 次回：DH枠（メンテ等）</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <!-- 右カラム：その他の予約一覧・技工指示 -->
-        <div class="room-col">
-          <div class="sec-box blue-box" style="flex:1; overflow-y:auto;">
-            <div class="sec-lbl"><span>📅 その他の予約一覧</span></div>
-            <div id="rm-other-appts"><span style="font-size:12px; color:#718096;">読み込み中...</span></div>
-          </div>
-
-          <div class="sec-box tech-box" style="flex:1;">
-            <div class="sec-lbl" style="color:#4a5568;"><span>🛠️ 技工指示（将来拡張用エリア）</span></div>
-            <div style="flex:1; display:flex; align-items:center; justify-content:center; text-align:center; color:#718096; font-size:12px; font-weight:bold;">
-              ※技工指示書作成・送信機能は<br>今後のアップデートで追加予定
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="room-footer">
-        <button type="button" class="btn" style="padding:9px 20px; font-size:14px;" onclick="closeRoomModal()">キャンセル</button>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="btn btn-green" style="padding:9px 18px; font-size:14px;" onclick="saveExplainOnly()">💾 本日の説明記録のみ保存</button>
-          <button type="button" class="btn btn-primary" id="rm-send-btn" style="padding:9px 24px; font-size:15px; font-weight:900;" onclick="sendNextOrderToReception()">📤 次回治療内容を予約管理アプリへ送信</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="auth-overlay" id="clinic-auth-modal"></div>
-
+          
 
 
 
@@ -409,8 +346,18 @@
       });
       return off === 0 ? 2 : 1;
     }
-
-
+    function buildDrCardHtml(a) {
+      var rn = String(a.note || "");
+      var isReady = (rn.indexOf("【DR半透明】") !== -1);
+      var isCau = (rn.indexOf("【要注意】") !== -1), isSide = (rn.indexOf("【横注意】") !== -1);
+      var cls = "appt-card appt-dr" + (isSide ? " appt-dr-side" : "") + (isCau ? " appt-caution" : "") + (isReady ? " appt-ready" : " appt-wait");
+      var cleanNote = rn.replace(/【(要注意|横注意|DR半透明|DH赤帯|DH青帯)】\n?/g, "").replace(/【担当DH:[^】]+】\n?/g, "").replace(/【次回指示:[^\n]+\n?/g, "").replace(/【診療記録】[^\n]+\n?/g, "").trim();
+      var clickAttr = isReady ? (' onclick="openRoomModal(' + a.id + ')"') : '';
+      return '<div class="' + cls + '"' + clickAttr + '>' +
+        '<div class="appt-head"><span>' + (isCau ? '⚠️' : '') + escapeHtml(a.chart_no) + ' ' + escapeHtml(a.patient_name) + '</span><span>' + (isReady ? '🟢案内済' : '待機') + '</span></div>' +
+        '<div class="appt-tx">' + (a.part ? '<span class="dental-sym">' + escapeHtml(a.part) + '</span> ' : '') + escapeHtml(a.treatment).replace(/\n/g,"<br>") + '</div>' +
+        (cleanNote ? '<div style="font-size:10.5px;opacity:0.9;">' + escapeHtml(cleanNote) + '</div>' : '') + '</div>';
+    }
 
         function renderTopInfo() {
       document.getElementById("cur-date-disp").innerText = formatDateWithDow(curDate);
@@ -436,22 +383,42 @@
       var lanes = ["DR1","DR2","DR3","SQUEEZE","PRIORITY"];
       var colgroup = '<colgroup><col style="width:58px;"><col style="width:24%;"><col style="width:24%;"><col style="width:24%;"><col style="width:16%;"><col style="width:12%;"></colgroup>';
       var headers = '<tr><th>時間</th><th class="th-dr">Dr 1</th><th class="th-dr">Dr 2</th><th class="th-dr">Dr 3</th><th class="th-sq">⚡ ねじ込み</th><th class="th-pr">🚨 最優先</th></tr>';
-      var slots = buildTimeSlots(curDate);
-      var rowsHtml = slots.map(function(sl) {
-        if (sl.zone === "break") return '<tr data-row-time="' + sl.time + '" class="zone-break"><td colspan="6" style="padding-left:10px;">' + sl.label + '</td></tr>';
+      var slots = buildTimeSlots(curDate), cellMap = {};
+      ["DR1","DR2","DR3"].forEach(function(lane) {
+        var list = appts.filter(function(a){ return a.lane === lane; }).sort(function(x,y){ return timeToMin(x.start_time) - timeToMin(y.start_time) || x.id - y.id; });
+        var idx = 0;
+        while (idx < list.length) {
+          var first = list[idx], sIdx = slots.findIndex(function(s){ return s.time === first.start_time; });
+          if (sIdx === -1) { idx++; continue; }
+          var eIdx = Math.min(slots.length - 1, sIdx + spanRows(first.duration) - 1), grp = [first], j = idx + 1;
+          while (j < list.length) {
+            var nxt = list[j], ns = slots.findIndex(function(s){ return s.time === nxt.start_time; });
+            if (ns !== -1 && ns <= eIdx) { grp.push(nxt); eIdx = Math.max(eIdx, Math.min(slots.length - 1, ns + spanRows(nxt.duration) - 1)); j++; }
+            else break;
+          }
+          var inner = grp.map(buildDrCardHtml).join("");
+          cellMap[sIdx + "_" + lane] = { rowspan: eIdx - sIdx + 1, html: grp.length > 1 ? ('<div class="cell-flex">' + inner + '</div>') : inner };
+          for (var r = sIdx + 1; r <= eIdx; r++) cellMap[r + "_" + lane] = "SKIP";
+          idx = j;
+        }
+      });
+      var rowsHtml = slots.map(function(sl, rIdx) {
+        if (sl.zone === "break") return '<tr class="zone-break"><td colspan="6" style="padding-left:10px;">' + sl.label + '</td></tr>';
         var drCap = getDrZoneSlots(sl.zone);
         var trCls = sl.zone === "early" ? "zone-early" : (sl.zone === "lunch" ? "zone-lunch" : "");
         var cells = lanes.map(function(lane) {
+          if (lane.indexOf("DR") === 0) {
+            var mp = cellMap[rIdx + "_" + lane];
+            if (mp === "SKIP") return "";
+            if (mp) return '<td rowspan="' + mp.rowspan + '" style="height:' + (mp.rowspan * 34) + 'px;">' + mp.html + '</td>';
+          }
           if (lane === "SQUEEZE" || lane === "PRIORITY") {
             var list = appts.filter(function(a){ return a.lane === lane && a.start_time === sl.time; });
             var cCls = (lane === "PRIORITY") ? "appt-pr" : "appt-sq";
             var cards = list.map(function(a) {
-              var rn = String(a.note || "");
-              var isReady = (rn.indexOf("【DR半透明】") !== -1);
-              var isCau = (rn.indexOf("【要注意】") !== -1);
-              var stCls = isReady ? " appt-ready" : " appt-wait";
+              var rn = String(a.note || ""), isReady = (rn.indexOf("【DR半透明】") !== -1), isCau = (rn.indexOf("【要注意】") !== -1);
               var clickAttr = isReady ? (' onclick="openRoomModal(' + a.id + ')"') : '';
-              return '<div class="appt-card ' + cCls + stCls + (isCau ? ' appt-caution' : '') + '"' + clickAttr + '>' +
+              return '<div class="appt-card ' + cCls + (isReady ? ' appt-ready' : ' appt-wait') + (isCau ? ' appt-caution' : '') + '"' + clickAttr + '>' +
                 '<div class="appt-head"><span>' + (isCau ? '⚠️' : '') + escapeHtml(a.chart_no) + ' ' + escapeHtml(a.patient_name) + '</span></div>' +
                 '<div class="appt-tx">' + (a.part ? '<span class="dental-sym">' + escapeHtml(a.part) + '</span> ' : '') + escapeHtml(a.treatment).replace(/\n/g,"<br>") + '</div></div>';
             }).join("");
@@ -459,66 +426,24 @@
           }
           var num = Number(lane.slice(2));
           if (sl.zone === "early" || sl.zone === "lunch" || num > drCap) {
-            var offLbl = (sl.zone === "early") ? "診療前" : (sl.zone === "lunch" ? "昼パート帯" : "休止枠");
-            return '<td class="slot-off">' + offLbl + '</td>';
+            return '<td class="slot-off">' + (sl.zone === "early" ? "診療前" : (sl.zone === "lunch" ? "昼パート帯" : "休止枠")) + '</td>';
           }
-          return '<td data-time="' + sl.time + '" data-lane="' + lane + '"></td>';
+          return '<td></td>';
         }).join("");
         var mm = sl.time.slice(3,5);
         var lCls = (sl.time === "12:30" || sl.time === "15:00") ? "line-zone-sep" : (mm === "00" ? "line-00" : (mm === "30" ? "line-30" : "line-15"));
         var tCls = mm === "00" ? "time-00" : (mm === "30" ? "time-30" : "time-15");
-        return '<tr data-row-time="' + sl.time + '" class="' + [trCls, lCls].join(" ").trim() + '"><td class="time-col ' + tCls + '">' + ((mm === "15" || mm === "45") ? ":" + mm : sl.time) + '</td>' + cells + '</tr>';
+        return '<tr class="' + [trCls, lCls].join(" ").trim() + '"><td class="time-col ' + tCls + '">' + ((mm === "15" || mm === "45") ? ":" + mm : sl.time) + '</td>' + cells + '</tr>';
       }).join("");
-      wrap.innerHTML = '<table class="board" id="board-table">' + colgroup + '<thead>' + headers + '</thead><tbody>' + rowsHtml + '</tbody></table><div id="board-overlay"></div>';
-      renderBoardOverlay();
+      wrap.innerHTML = '<table class="board">' + colgroup + '<thead>' + headers + '</thead><tbody>' + rowsHtml + '</tbody></table>';
     }
+
 
 
 
 
     // ここから c-9
     // ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
-    function renderBoardOverlay() {
-      var wrap = document.getElementById("board-wrap"), tbl = document.getElementById("board-table"), ov = document.getElementById("board-overlay");
-      if (!wrap || !tbl || !ov) return;
-      var wr = wrap.getBoundingClientRect(), st = wrap.scrollTop, sl = wrap.scrollLeft;
-      ov.style.width = tbl.offsetWidth + "px"; ov.style.height = tbl.offsetHeight + "px";
-      var drLanes = ["DR1","DR2","DR3"], colBox = {}, ths = tbl.querySelectorAll("thead th");
-      drLanes.forEach(function(ln, idx){
-        var th = ths[idx + 1];
-        if (th) { var r = th.getBoundingClientRect(); colBox[ln] = { left: r.left - wr.left + sl, width: r.width }; }
-      });
-      var rowTop = {}, rowBot = {};
-      tbl.querySelectorAll("tbody tr[data-row-time]").forEach(function(tr){
-        var t = tr.getAttribute("data-row-time"), r = tr.getBoundingClientRect();
-        rowTop[t] = r.top - wr.top + st;
-        rowBot[t] = r.bottom - wr.top + st;
-      });
-      var slots = buildTimeSlots(curDate), html = "";
-      drLanes.forEach(function(lane) {
-        if (!colBox[lane]) return;
-        var items = appts.filter(function(a){ return a.lane === lane && rowTop[a.start_time] !== undefined; }).map(function(a) {
-          var sIdx = slots.findIndex(function(s){ return s.time === a.start_time; });
-          var eIdx = Math.min(slots.length - 1, sIdx + spanRows(a.duration) - 1);
-          var tPx = rowTop[slots[sIdx].time], bPx = rowBot[slots[eIdx].time];
-          return { appt: a, top: tPx, height: Math.max(26, (bPx !== undefined ? bPx - tPx : spanRows(a.duration) * 34)) };
-        });
-        items.forEach(function(it) {
-          var a = it.appt, rn = String(a.note || "");
-          var isReady = (rn.indexOf("【DR半透明】") !== -1);
-          var isCau = (rn.indexOf("【要注意】") !== -1), isSide = (rn.indexOf("【横注意】") !== -1);
-          var cls = "appt-card appt-dr" + (isSide ? " appt-dr-side" : "") + (isCau ? " appt-caution" : "") + (isReady ? " appt-ready" : " appt-wait");
-          var cleanNote = rn.replace(/【(要注意|横注意|DR半透明|DH赤帯|DH青帯)】\n?/g, "").replace(/【担当DH:[^】]+】\n?/g, "").replace(/【次回指示:[^\n]+\n?/g, "").replace(/【診療記録】[^\n]+\n?/g, "").trim();
-          var clickAttr = isReady ? (' onclick="openRoomModal(' + a.id + ')"') : '';
-          html += '<div class="' + cls + '" style="left:' + (colBox[lane].left+2) + 'px; top:' + (it.top+2) + 'px; width:' + (colBox[lane].width-4) + 'px; height:' + (it.height-4) + 'px;"' + clickAttr + '>' +
-            '<div class="appt-head"><span>' + (isCau ? '⚠️' : '') + escapeHtml(a.chart_no) + ' ' + escapeHtml(a.patient_name) + '</span><span>' + (isReady ? '🟢案内済' : '待機') + '</span></div>' +
-            '<div class="appt-tx">' + (a.part ? '<span class="dental-sym">' + escapeHtml(a.part) + '</span> ' : '') + escapeHtml(a.treatment).replace(/\n/g,"<br>") + '</div>' +
-            (cleanNote ? '<div style="font-size:10.5px;opacity:0.9;">' + escapeHtml(cleanNote) + '</div>' : '') + '</div>';
-        });
-      });
-      ov.innerHTML = html;
-    }
-    window.addEventListener("resize", renderBoardOverlay);
     var PRESETS = {
       dh: [{ name: "メンテ", min: 30, dh: true }, { name: "メンテ", min: 45, dh: true }, { name: "メンテ", min: 60, dh: true }, { name: "F（フッ素）", min: 30, dh: true }, { name: "P検+SRP", min: 30, dh: true }, { name: "SRP", min: 30, dh: true }, { name: "+Sp", sub: true }, { name: "+F", sub: true }, { name: "+Hys", sub: true }, { name: "+シーラント", sub: true }],
       rct: [{ name: "抜髄", min: 30 }, { name: "除去・抜髄", min: 30 }, { name: "感根処", min: 30 }, { name: "RCT", min: 30 }, { name: "RCT②", min: 10 }, { name: "できればRCF", min: 30 }, { name: "CR", min: 30 }, { name: "C処", min: 30 }, { name: "ムシバ", min: 30 }, { name: "治療", min: 30 }, { name: "+Xp説明", sub: true }, { name: "+シンマ有", sub: true }],
@@ -550,7 +475,8 @@
       document.getElementById("tab-dec").style.display = isDeciduousMode ? "inline-block" : "none";
       initDentalGrid();
     }
-    function maybeRollToNextPartSegment() {
+
+        function maybeRollToNextPartSegment() {
       if (!currentSegmentHasTx) return;
       var el = document.getElementById("rm-next-tx"), curAll = el.value.trim();
       if (!curAll) { currentSegmentHasTx = false; return; }
@@ -599,6 +525,7 @@
       document.querySelectorAll(".tooth-btn").forEach(function(b){ b.classList.toggle("active", selectedTeeth.indexOf(b.id.replace("t-","")) !== -1); });
       document.getElementById("part-preview").innerText = formatTeethLabel() || "なし";
     }
+
 
 
 
