@@ -258,7 +258,7 @@
       </div>
       <div style="display:flex; align-items:center; gap:8px;">
         <span style="font-size:11.5px; font-weight:bold; color:#4a5568;">
-          ※受付で案内済（濃色表示）の枠をタップで診察画面を開きます
+          ※受付で来院済（濃色表示）の枠をタップで診察画面を開きます
         </span>
         <button type="button" class="btn" onclick="loadAll()">🔄 更新</button>
       </div>
@@ -285,7 +285,7 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:4px;">
       <div style="width:90px;"></div>
       <div style="font-size:11.5px; color:#5a7594; font-weight:bold;">
-        Ver.1.4.1　© 2026 Fukui Dental Clinic. All Rights Reserved.
+        Ver.1.4.2　© 2026 Fukui Dental Clinic. All Rights Reserved.
       </div>
       <button type="button" class="btn" style="padding:4px 9px; font-size:11.5px;" onclick="openClinicReauth()">🔑 再認証</button>
     </div>
@@ -506,11 +506,11 @@
       return Math.max(1, Math.ceil(Number(dur || 30) / 15));
     }
     function isClosed(ds) {
-      if (customClosed.hasOwnProperty(ds) && customClosed.at !== undefined) {
-        return customClosed.at;
+      if (customClosed.hasOwnProperty(ds)) {
+        return Boolean(Reflect.get(customClosed, ds));
       }
       var dow = getDow(ds);
-      return dow === 0 || dow === 3 || Boolean(holidays.hasOwnProperty(ds) && holidays.at);
+      return dow === 0 || dow === 3 || Boolean(Reflect.get(holidays, ds));
     }
     function buildTimeSlots(ds) {
       var isSat = (getDow(ds) === 6), slots = new Array();
@@ -572,7 +572,7 @@
         : '';
       return '<div class="' + cls + '"' + clickAttr + '>' +
         '<div class="appt-head"><span>' + (isCau ? '⚠️' : '') + escapeHtml(a.chart_no) + ' ' + escapeHtml(a.patient_name) + '</span>' +
-        '<span>' + sentBadge + (isReady ? '🟢案内済' : '待機') + '</span></div>' +
+        '<span>' + sentBadge + (isReady ? '🟢来院済' : '未来院') + '</span></div>' +
         '<div class="appt-tx">' + (a.part ? '<span class="dental-sym">' + escapeHtml(a.part) + '</span> ' : '') +
         escapeHtml(a.treatment).replace(/\n/g, "<br>") + '</div>' +
         (cleanNote ? '<div style="font-size:10.5px;opacity:0.9;">' + escapeHtml(cleanNote) + '</div>' : '') + '</div>';
@@ -675,7 +675,7 @@
               var sentTag = isSent
                 ? '<span style="background:#dd6b20;color:#fff;padding:0 4px;border-radius:3px;font-size:9.5px;margin-right:3px;">📤済</span>'
                 : '';
-              var readyTag = isReady ? '🟢案内済' : '待機';
+              var readyTag = isReady ? '🟢来院済' : '未来院';
               return '<div class="appt-card ' + cCls + (isReady ? ' appt-ready' : ' appt-wait') +
                 (isCau ? ' appt-caution' : '') + '"' + clickAttr + '>' +
                 '<div class="appt-head"><span>' + (isCau ? '⚠️' : '') + escapeHtml(a.chart_no) + ' ' +
