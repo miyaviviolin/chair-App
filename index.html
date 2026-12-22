@@ -339,13 +339,12 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:4px;">
       <div style="width:90px;"></div>
       <div style="font-size:11.5px; color:#5a7594; font-weight:bold;">
-        Ver.1.4.5　© 2026 Fukui Dental Clinic. All Rights Reserved.
+        Ver.1.4.6　© 2026 Fukui Dental Clinic. All Rights Reserved.
       </div>
       <button type="button" class="btn" style="padding:4px 9px; font-size:11.5px;"
         onclick="openClinicReauth()">🔑 再認証</button>
     </div>
   </div>
-
 
 
 
@@ -629,20 +628,26 @@
         addRange(12, 30, 15, 0, "lunch");
         addRange(15, 0, 19, 0, "pm");
       } else {
-        slots.push({ time: "12:30", zone: "break", label: "土曜昼休み（12:30〜14:30）" });
+        slots.push({
+          time: "12:30",
+          zone: "break",
+          label: "土曜昼休み（12:30〜14:30）"
+        });
         addRange(14, 30, 17, 30, "pm");
       }
       return slots;
     }
     function getHalfClosed() {
       var hit = dayLeaves.find(function(l) {
-        return l.date === curDate && (l.name === "__CLOSED_AM__" || l.name === "__CLOSED_PM__");
+        return l.date === curDate &&
+          (l.name === "__CLOSED_AM__" || l.name === "__CLOSED_PM__");
       });
       return hit ? (hit.name === "__CLOSED_AM__" ? "AM" : "PM") : "";
     }
     function getDrZoneSlots(zone) {
       var hc = getHalfClosed();
-      if ((hc === "AM" && zone === "am") || (hc === "PM" && (zone === "pm" || zone === "lunch"))) return 0;
+      if ((hc === "AM" && zone === "am") ||
+          (hc === "PM" && (zone === "pm" || zone === "lunch"))) return 0;
       if (zone !== "am" && zone !== "pm") return 0;
       if (manualOverride) return (zone === "pm") ? drSlotsPm : drSlotsAm;
       if (getDow(curDate) !== 6 && zone === "am") return 3;
@@ -651,7 +656,9 @@
         if (lv.name === "__CLOSED_AM__" || lv.name === "__CLOSED_PM__") return;
         var st = staffs.find(function(s) { return s.name === lv.name; });
         if (!st || (st.role !== "DH" && st.role !== "DA_ASSIST")) return;
-        if (lv.type === "全休" || (lv.type === "午前休" && zone === "am") || (lv.type === "午後休" && zone === "pm")) off++;
+        if (lv.type === "全休" ||
+            (lv.type === "午前休" && zone === "am") ||
+            (lv.type === "午後休" && zone === "pm")) off++;
       });
       return off === 0 ? 2 : 1;
     }
@@ -659,43 +666,57 @@
       var rn = String(a.note || "");
       var isReady = (rn.indexOf("【DR半透明】") !== -1);
       var isSent = (rn.indexOf("【次回指示:") !== -1);
-      var isCau = (rn.indexOf("【要注意】") !== -1), isSide = (rn.indexOf("【横注意】") !== -1);
+      var isDone = (rn.indexOf("【次回指示済:") !== -1);
+      var isCau = (rn.indexOf("【要注意】") !== -1);
+      var isSide = (rn.indexOf("【横注意】") !== -1);
       var cls = "appt-card appt-dr" + (isSide ? " appt-dr-side" : "") +
         (isCau ? " appt-caution" : "") + (isReady ? " appt-ready" : " appt-wait");
       var cleanNote = rn.replace(/【(要注意|横注意|DR半透明|DH赤帯|DH青帯)】\n?/g, "")
         .replace(/【担当DH:[^】]+】\n?/g, "")
-        .replace(/【次回指示:[^\n]+\n?/g, "")
+        .replace(/【次回指示済?:[^\n]+\n?/g, "")
         .replace(/【診療記録】[^\n]+\n?/g, "").trim();
       var clickAttr = isReady ? (' onclick="openRoomModal(' + a.id + ')"') : '';
       var sentBadge = isSent
-        ? '<span style="background:#dd6b20; color:#fff; padding:1px 5px; border-radius:4px; font-size:10px; margin-right:3px;">📤指示済</span>'
+        ? '<span style="background:#dd6b20; color:#fff; padding:1px 5px; ' +
+          'border-radius:4px; font-size:10px; margin-right:3px;">📤指示済</span>'
+        : (isDone
+          ? '<span style="background:#718096; color:#fff; padding:1px 5px; ' +
+            'border-radius:4px; font-size:10px; margin-right:3px;">✔予約済</span>'
+          : '');
+      var partHtml = a.part
+        ? '<span class="dental-sym">' + escapeHtml(a.part) + '</span> '
         : '';
       return '<div class="' + cls + '"' + clickAttr + '>' +
-        '<div class="appt-head"><span>' + (isCau ? '⚠️' : '') + escapeHtml(a.chart_no) + ' ' + escapeHtml(a.patient_name) + '</span>' +
+        '<div class="appt-head"><span>' + (isCau ? '⚠️' : '') +
+        escapeHtml(a.chart_no) + ' ' + escapeHtml(a.patient_name) + '</span>' +
         '<span>' + sentBadge + (isReady ? '🟢来院済' : '未来院') + '</span></div>' +
-        '<div class="appt-tx">' + (a.part ? '<span class="dental-sym">' + escapeHtml(a.part) + '</span> ' : '') +
+        '<div class="appt-tx">' + partHtml +
         escapeHtml(a.treatment).replace(/\n/g, "<br>") + '</div>' +
-        (cleanNote ? '<div style="font-size:10.5px;opacity:0.9;">' + escapeHtml(cleanNote) + '</div>' : '') + '</div>';
+        (cleanNote
+          ? '<div style="font-size:10.5px;opacity:0.9;">' +
+            escapeHtml(cleanNote) + '</div>'
+          : '') + '</div>';
     }
-
-
-
-        function renderTopInfo() {
+    function renderTopInfo() {
       document.getElementById("cur-date-disp").innerText = formatDateWithDow(curDate);
       var realLvs = dayLeaves.filter(function(l) {
         return l.name !== "__CLOSED_AM__" && l.name !== "__CLOSED_PM__";
       });
       document.getElementById("leave-info-disp").innerHTML = realLvs.length
         ? realLvs.map(function(l) {
-            return '<span class="leave-chip">' + escapeHtml(l.name) + '(' + escapeHtml(l.type) + ')</span>';
+            return '<span class="leave-chip">' + escapeHtml(l.name) +
+              '(' + escapeHtml(l.type) + ')</span>';
           }).join("")
-        : '<span style="font-size:11px; color:#718096;">本日の年休スタッフはいません</span>';
+        : '<span style="font-size:11px; color:#718096;">' +
+          '本日の年休スタッフはいません</span>';
       document.getElementById("memo-cnt-badge").innerText = todayMemos.length + "件";
       document.getElementById("today-memos-disp").innerHTML = todayMemos.length
         ? todayMemos.map(function(m) {
             return '<div class="memo-line' + (m.is_important ? ' imp' : '') + '">' +
-              (m.is_important ? '⚠️ ' : '・') + escapeHtml(m.content || '(添付あり)') +
-              ' <span style="font-size:10px;color:#718096;">(' + escapeHtml(m.author) + ')</span></div>';
+              (m.is_important ? '⚠️ ' : '・') +
+              escapeHtml(m.content || '(添付あり)') +
+              ' <span style="font-size:10px;color:#718096;">(' +
+              escapeHtml(m.author) + ')</span></div>';
           }).join("")
         : '<span style="color:#718096;">本日の伝達事項はありません</span>';
     }
@@ -710,21 +731,32 @@
         badge.style.display = "none";
       }
       var targetLanes = new Array("DR1", "DR2", "DR3", "SQUEEZE", "PRIORITY");
-      var drList = appts.filter(function(a) { return targetLanes.indexOf(a.lane) !== -1; });
-      document.getElementById("dr-pt-badge").innerText = "Dr担当 " + drList.length + "名";
+      var drList = appts.filter(function(a) {
+        return targetLanes.indexOf(a.lane) !== -1;
+      });
+      document.getElementById("dr-pt-badge").innerText =
+        "Dr担当 " + drList.length + "名";
       var wrap = document.getElementById("board-wrap");
       if (closed) {
-        wrap.innerHTML = '<div style="text-align:center;padding:50px;font-size:18px;font-weight:bold;color:#718096;">本日は休診日です（' + formatDateWithDow(curDate) + '）</div>';
+        wrap.innerHTML = '<div style="text-align:center;padding:50px;' +
+          'font-size:18px;font-weight:bold;color:#718096;">' +
+          '本日は休診日です（' + formatDateWithDow(curDate) + '）</div>';
         return;
       }
       var lanes = new Array("DR1", "DR2", "DR3", "SQUEEZE", "PRIORITY");
-      var colgroup = '<colgroup><col style="width:58px;"><col style="width:24%;"><col style="width:24%;"><col style="width:24%;"><col style="width:16%;"><col style="width:12%;"></colgroup>';
-      var headers = '<tr><th>時間</th><th class="th-dr">Dr 1</th><th class="th-dr">Dr 2</th><th class="th-dr">Dr 3</th><th class="th-sq">⚡ ねじ込み</th><th class="th-pr">🚨 最優先</th></tr>';
+      var colgroup = '<colgroup><col style="width:58px;">' +
+        '<col style="width:24%;"><col style="width:24%;"><col style="width:24%;">' +
+        '<col style="width:16%;"><col style="width:12%;"></colgroup>';
+      var headers = '<tr><th>時間</th><th class="th-dr">Dr 1</th>' +
+        '<th class="th-dr">Dr 2</th><th class="th-dr">Dr 3</th>' +
+        '<th class="th-sq">⚡ ねじ込み</th><th class="th-pr">🚨 最優先</th></tr>';
       var slots = buildTimeSlots(curDate);
       var cellMap = new Map();
       new Array("DR1", "DR2", "DR3").forEach(function(lane) {
         var list = appts.filter(function(a) { return a.lane === lane; })
-          .sort(function(x, y) { return timeToMin(x.start_time) - timeToMin(y.start_time) || x.id - y.id; });
+          .sort(function(x, y) {
+            return timeToMin(x.start_time) - timeToMin(y.start_time) || x.id - y.id;
+          });
         var idx = 0;
         while (idx < list.length) {
           var first = list.at(idx);
@@ -753,7 +785,8 @@
       });
       var rowsHtml = slots.map(function(sl, rIdx) {
         if (sl.zone === "break") {
-          return '<tr class="zone-break"><td colspan="6" style="padding-left:10px;">' + sl.label + '</td></tr>';
+          return '<tr class="zone-break"><td colspan="6" style="padding-left:10px;">' +
+            sl.label + '</td></tr>';
         }
         var drCap = getDrZoneSlots(sl.zone);
         var trCls = sl.zone === "early" ? "zone-early" : (sl.zone === "lunch" ? "zone-lunch" : "");
@@ -771,10 +804,11 @@
               var isReady = (rn.indexOf("【DR半透明】") !== -1);
               var isCau = (rn.indexOf("【要注意】") !== -1);
               var isSent = (rn.indexOf("【次回指示:") !== -1);
+              var isDone = (rn.indexOf("【次回指示済:") !== -1);
               var clickAttr = isReady ? (' onclick="openRoomModal(' + a.id + ')"') : '';
               var sentTag = isSent
                 ? '<span style="background:#dd6b20;color:#fff;padding:0 4px;border-radius:3px;font-size:9.5px;margin-right:3px;">📤済</span>'
-                : '';
+                : (isDone ? '<span style="background:#718096;color:#fff;padding:0 4px;border-radius:3px;font-size:9.5px;margin-right:3px;">✔予約済</span>' : '');
               var readyTag = isReady ? '🟢来院済' : '未来院';
               return '<div class="appt-card ' + cCls + (isReady ? ' appt-ready' : ' appt-wait') +
                 (isCau ? ' appt-caution' : '') + '"' + clickAttr + '>' +
@@ -799,8 +833,6 @@
       }).join("");
       wrap.innerHTML = '<table class="board">' + colgroup + '<thead>' + headers + '</thead><tbody>' + rowsHtml + '</tbody></table>';
     }
-
-
 
 
 
