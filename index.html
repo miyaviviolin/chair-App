@@ -828,12 +828,11 @@
         var mm = sl.time.slice(3, 5);
         var lCls = (sl.time === "12:30" || sl.time === "15:00") ? "line-zone-sep" : (mm === "00" ? "line-00" : (mm === "30" ? "line-30" : "line-15"));
         var tCls = mm === "00" ? "time-00" : (mm === "30" ? "time-30" : "time-15");
-        return '<tr class="' + new Array(trCls, lCls).join(" ").trim() + '"><td class="time-col ' + timeCls + '">' +
+        return '<tr class="' + new Array(trCls, lCls).join(" ").trim() + '"><td class="time-col ' + tCls + '">' +
           ((mm === "15" || mm === "45") ? ":" + mm : sl.time) + '</td>' + cells + '</tr>';
       }).join("");
       wrap.innerHTML = '<table class="board">' + colgroup + '<thead>' + headers + '</thead><tbody>' + rowsHtml + '</tbody></table>';
     }
-
 
 
 
