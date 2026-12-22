@@ -288,7 +288,7 @@
 
 
 <!-- ここから c-5 -->
-<!-- ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● -->
+<!-- ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● -->
 <body>
   <div class="box">
     <div class="top-bar">
@@ -316,6 +316,7 @@
         <button type="button" class="btn" onclick="loadAll(true)">🔄 更新</button>
       </div>
     </div>
+
     <div class="info-strip">
       <div class="info-card memo-card">
         <div class="info-card-title"><span>📌 本日の申し送り・年休スタッフ</span></div>
@@ -337,12 +338,13 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:4px;">
       <div style="width:90px;"></div>
       <div style="font-size:11.5px; color:#5a7594; font-weight:bold;">
-        Ver.1.4.8　© 2026 Fukui Dental Clinic. All Rights Reserved.
+        Ver.1.5.0　© 2026 Fukui Dental Clinic. All Rights Reserved.
       </div>
       <button type="button" class="btn" style="padding:4px 9px; font-size:11.5px;"
         onclick="openClinicReauth()">🔑 再認証</button>
     </div>
   </div>
+
 
 
 
@@ -515,51 +517,80 @@
 
 
   <!-- ここから c-7 -->
-  <!-- ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● -->
+  <!-- ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● -->
   <script>
     var SB_URL = "https://" + "krwddlhwqkgggyxdcncn" + ".supabase.co/rest/v1";
     var SB_KEY = "sb_publishable_nfJsyzjRbQ8jeIHgVHwoqg_-B1glb0G";
-    var curDate = "", appts = new Array(), staffs = new Array(), dayLeaves = new Array(), todayMemos = new Array();
+    var curDate = "", appts = new Array(), staffs = new Array();
+    var dayLeaves = new Array(), todayMemos = new Array();
     var holidays = {}, customClosed = {};
     var drSlotsAm = 3, drSlotsPm = 2, manualOverride = false;
-    var activeAppt = null, selectedDuration = 30, selectedTeeth = new Array(), wholeArchLabel = "";
+    var activeAppt = null, selectedDuration = 30;
+    var selectedTeeth = new Array(), wholeArchLabel = "";
     var proSel = { pre: "", item: "", act: "", opt: "" };
     var rctSel = { pre: "", item: "" };
-    var txStep = 1, firstTxLine = "", isImplantMode = false, isDeciduousMode = false, currentCat = "pro";
+    var txStep = 1, firstTxLine = "";
+    var isImplantMode = false, isDeciduousMode = false, currentCat = "pro";
 
     function getClinicPass() { return localStorage.getItem("fdc_clinic_pass") || ""; }
     function renderClinicAuthBox() {
       var m = document.getElementById("clinic-auth-modal");
-      m.innerHTML = '<div class="auth-box"><h3 style="margin:0 0 8px;color:#1a365d;">🔒 クリニック専用認証</h3>' +
+      m.innerHTML = '<div class="auth-box">' +
+        '<h3 style="margin:0 0 8px;color:#1a365d;">🔒 クリニック専用認証</h3>' +
         '<p style="font-size:12px;margin:0 0 12px;">初回のみ医院パスコードを入力してください</p>' +
-        '<input type="text" id="clinic-pass-input" placeholder="パスコード" onkeydown="if(event.key===\'Enter\')saveClinicPass()" style="margin-bottom:12px;text-align:center;-webkit-text-security:disc;">' +
-        '<button type="button" class="btn btn-primary" onclick="saveClinicPass()" style="width:100%;padding:11px;">認証して開く</button></div>';
+        '<input type="text" id="clinic-pass-input" placeholder="パスコード" ' +
+        'onkeydown="if(event.key===\'Enter\')saveClinicPass()" ' +
+        'style="margin-bottom:12px;text-align:center;-webkit-text-security:disc;">' +
+        '<button type="button" class="btn btn-primary" onclick="saveClinicPass()" ' +
+        'style="width:100%;padding:11px;">認証して開く</button></div>';
       m.style.display = "flex";
     }
+
     function saveClinicPass() {
       var v = (document.getElementById("clinic-pass-input").value || "").trim();
       if (!v) return;
       localStorage.setItem("fdc_clinic_pass", v);
       document.getElementById("clinic-auth-modal").style.display = "none";
-      loadAll();
+      loadAll(true);
     }
     function openClinicReauth() { renderClinicAuthBox(); }
     if (!getClinicPass()) renderClinicAuthBox();
 
     function getTodayStr() {
       var d = new Date();
-      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      return d.getFullYear() + "-" +
+        String(d.getMonth() + 1).padStart(2, "0") + "-" +
+        String(d.getDate()).padStart(2, "0");
     }
     function addDaysStr(ds, days) {
       var p = ds.split("-").map(Number);
       var d = new Date(p.at(0), p.at(1) - 1, p.at(2) + days);
-      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      return d.getFullYear() + "-" +
+        String(d.getMonth() + 1).padStart(2, "0") + "-" +
+        String(d.getDate()).padStart(2, "0");
     }
     curDate = getTodayStr();
-    fetch("https://" + "holidays-jp.github.io" + "/api/v1/date.json").then(function(r) { return r.json(); }).then(function(d) {
-      holidays = d;
-      if (typeof renderBoard === "function") renderBoard();
-    }).catch(function() {});
+    (function loadHolidaysCached() {
+      var cacheKey = "fdc_holidays_cache_v1";
+      var tsKey = "fdc_holidays_ts_v1";
+      var now = Date.now();
+      var savedTs = Number(localStorage.getItem(tsKey) || 0);
+      var savedJson = localStorage.getItem(cacheKey);
+      if (savedJson && (now - savedTs) < 30 * 86400000) {
+        try {
+          holidays = JSON.parse(savedJson);
+          return;
+        } catch (e) {}
+      }
+      fetch("https://" + "holidays-jp.github.io" + "/api/v1/date.json")
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          holidays = d;
+          localStorage.setItem(cacheKey, JSON.stringify(d));
+          localStorage.setItem(tsKey, String(Date.now()));
+          if (typeof renderBoard === "function") renderBoard();
+        }).catch(function() {});
+    })();
 
     function getDow(ds) {
       var p = ds.split("-").map(Number);
@@ -571,7 +602,8 @@
     }
     function escapeHtml(s) {
       return String(s || "").replace(/[&<>"']/g, function(m) {
-        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }.at ? m : (m === "&" ? "&amp;" : (m === "<" ? "&lt;" : (m === ">" ? "&gt;" : (m === '"' ? "&quot;" : "&#039;"))));
+        var map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" };
+        return Reflect.get(map, m) || m;
       });
     }
     function api(path, opt) {
@@ -590,6 +622,7 @@
       opt.headers = h;
       return fetch(SB_URL + path, opt);
     }
+
 
 
 
@@ -1248,7 +1281,7 @@
 
     
     // ここから c-11
-    // ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+    // ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
     async function openRoomModal(id) {
       var a = appts.find(function(x) { return x.id === id; });
       if (!a) return;
@@ -1269,16 +1302,21 @@
         .replace(/【担当DH:[^】]+】\n?/g, "")
         .replace(/【次回指示:[^\n]+\n?/g, "")
         .replace(/【診療記録】[^\n]+\n?/g, "").trim();
-      document.getElementById("rm-lane-time").innerText = a.lane + "  " + a.start_time + "〜";
+      document.getElementById("rm-lane-time").innerText =
+        a.lane + "  " + a.start_time + "〜";
       document.getElementById("rm-chart").innerText = a.chart_no || "";
       document.getElementById("rm-name").innerText = a.patient_name || "";
       document.getElementById("rm-note").innerText = cleanNote || "なし";
+
       document.getElementById("rm-today-tx").innerText =
-        ((a.part ? a.part + " " : "") + (a.treatment || "")).replace(/\n+/g, " / ");
+        ((a.part ? a.part + " " : "") + (a.treatment || ""))
+          .replace(/\n+/g, " / ");
       var exMatch = rn.match(/【診療記録】([^\n]+)/);
-      document.getElementById("rm-explain").value = exMatch ? exMatch.at(1) : "";
+      document.getElementById("rm-explain").value =
+        exMatch ? exMatch.at(1) : "";
       var ordMatch = rn.match(/【次回指示:(DR|DH)\/(\d+)分】([^\n（]+)/);
-      document.getElementById("rm-next-tx").value = ordMatch ? ordMatch.at(3) : "";
+      document.getElementById("rm-next-tx").value =
+        ordMatch ? ordMatch.at(3) : "";
       setNextRole(ordMatch ? ordMatch.at(1) : "DR");
       if (ordMatch && ordMatch.at(2)) {
         var mVal = Number(ordMatch.at(2));
@@ -1287,7 +1325,8 @@
         setDuration(mVal);
       }
       document.getElementById("add-second-tx-btn").style.display =
-        document.getElementById("rm-next-tx").value.trim() ? "inline-block" : "none";
+        document.getElementById("rm-next-tx").value.trim()
+          ? "inline-block" : "none";
       document.getElementById("room-modal").style.display = "flex";
       loadOtherAppointments(a.chart_no, a.id);
     }
@@ -1295,25 +1334,32 @@
       document.getElementById("room-modal").style.display = "none";
       activeAppt = null;
     }
+
     async function loadOtherAppointments(chartNo, currentId) {
       var box = document.getElementById("rm-other-appts");
       if (!chartNo || !/^\d+$/.test(chartNo)) {
-        box.innerHTML = '<span style="font-size:12px;color:#718096;">他の予約はありません</span>';
+        box.innerHTML = '<span style="font-size:12px;color:#718096;">' +
+          '他の予約はありません</span>';
         return;
       }
-      box.innerHTML = '<span style="font-size:12px;color:#718096;">検索中...</span>';
+      box.innerHTML = '<span style="font-size:12px;color:#718096;">' +
+        '検索中...</span>';
       var qUrl = "/appointments?select=id,date,start_time,lane&chart_no=eq." +
         encodeURIComponent(chartNo) + "&date=gte." + curDate +
         "&order=date.asc,start_time.asc&limit=20";
       var res = await api(qUrl);
       if (!res.ok) {
-        box.innerHTML = '<span style="color:#e53e3e;font-size:12px;">取得エラー</span>';
+        box.innerHTML = '<span style="color:#e53e3e;font-size:12px;">' +
+          '取得エラー</span>';
         return;
       }
       var allRows = await res.json();
-      var rows = allRows.filter(function(r) { return r.id !== currentId && r.lane !== "VISITOR"; });
+      var rows = allRows.filter(function(r) {
+        return r.id !== currentId && r.lane !== "VISITOR";
+      });
       if (!rows.length) {
-        box.innerHTML = '<span style="font-size:12px;color:#718096;">他に予定されている予約はありません</span>';
+        box.innerHTML = '<span style="font-size:12px;color:#718096;">' +
+          '他に予定されている予約はありません</span>';
         return;
       }
       box.innerHTML = rows.map(function(r) {
@@ -1322,15 +1368,21 @@
           ? '<span class="lane-tag-dh">DH枠</span>'
           : '<span class="lane-tag-dr">Dr枠</span>';
         return '<div class="other-appt-item"><span>' +
-          formatDateWithDow(r.date) + ' ' + r.start_time + '</span>' + tag + '</div>';
+          formatDateWithDow(r.date) + ' ' + r.start_time +
+          '</span>' + tag + '</div>';
       }).join("");
     }
+
     async function saveExplainOnly() {
       if (!activeAppt) return;
-      var exTxt = document.getElementById("rm-explain").value.trim().replace(/\n+/g, " ");
+      var exTxt = document.getElementById("rm-explain").value.trim()
+        .replace(/\n+/g, " ");
       if (!exTxt) return alert("個別の説明内容が入力されていません");
-      var baseNote = String(activeAppt.note || "").replace(/【診療記録】[^\n]+\n?/g, "").trim();
-      var nextNote = baseNote ? (baseNote + "\n【診療記録】" + exTxt) : ("【診療記録】" + exTxt);
+      var baseNote = String(activeAppt.note || "")
+        .replace(/【診療記録】[^\n]+\n?/g, "").trim();
+      var nextNote = baseNote
+        ? (baseNote + "\n【診療記録】" + exTxt)
+        : ("【診療記録】" + exTxt);
       var res = await api("/appointments?id=eq." + activeAppt.id, {
         method: "PATCH", body: JSON.stringify({ note: nextNote })
       });
@@ -1340,14 +1392,17 @@
     }
     async function sendNextOrderToReception() {
       if (!activeAppt) return;
-      var nextTx = document.getElementById("rm-next-tx").value.trim().replace(/\n+/g, " / ");
+      var nextTx = document.getElementById("rm-next-tx").value.trim()
+        .replace(/\n+/g, " / ");
       if (!nextTx) return alert("次回の処置内容を入力または選択してください");
-      var exTxt = document.getElementById("rm-explain").value.trim().replace(/\n+/g, " ");
+      var exTxt = document.getElementById("rm-explain").value.trim()
+        .replace(/\n+/g, " ");
       var nextRole = document.getElementById("rm-next-role").value;
       var orderTag = "【次回指示:" + nextRole + "/" + selectedDuration + "分】" +
         nextTx + (exTxt ? ("（説明:" + exTxt + "）") : "");
       var baseNote = String(activeAppt.note || "")
-        .replace(/【次回指示:[^\n]+\n?/g, "").replace(/【診療記録】[^\n]+\n?/g, "").trim();
+        .replace(/【次回指示:[^\n]+\n?/g, "")
+        .replace(/【診療記録】[^\n]+\n?/g, "").trim();
       var lines = baseNote ? new Array(baseNote) : new Array();
       if (exTxt) lines.push("【診療記録】" + exTxt);
       lines.push(orderTag);
@@ -1358,6 +1413,7 @@
       alert("予約管理アプリへ次回治療内容を送信しました！\n\n" + orderTag);
       closeRoomModal(); loadAll(false);
     }
+
     function shiftDate(days) {
       var step = days >= 0 ? 1 : -1;
       var target = addDaysStr(curDate, step);
@@ -1381,6 +1437,17 @@
     }
     var isLoadingAll = false;
     var masterLoaded = false;
+    var lastPollSnapshot = "";
+
+    function isRoomModalOpenForPoll() {
+      var m = document.getElementById("room-modal");
+      return Boolean(m && m.style.display === "flex");
+    }
+    function isClinicActiveHours() {
+      var now = new Date();
+      var mins = now.getHours() * 60 + now.getMinutes();
+      return mins >= (7 * 60 + 30) && mins <= (20 * 60);
+    }
 
     async function loadAll(forceMaster) {
       if (!getClinicPass()) return;
@@ -1393,31 +1460,52 @@
           if (rCd.ok) {
             var cdRows = await rCd.json();
             customClosed = {};
-            cdRows.forEach(function(item) { Reflect.set(customClosed, item.date, item.is_closed); });
+            cdRows.forEach(function(item) {
+              Reflect.set(customClosed, item.date, item.is_closed);
+            });
           }
           var rS = await api("/staff?select=id,name,role");
           if (rS.ok) staffs = await rS.json();
           masterLoaded = true;
         }
-        var apptCols = "id,date,start_time,duration,lane,chart_no,patient_name,part,treatment,note";
+        var apptCols = "id,date,start_time,duration,lane,chart_no," +
+          "patient_name,part,treatment,note";
         var r1 = await api("/appointments?select=" + apptCols +
           "&date=eq." + curDate + "&order=start_time.asc,id.asc");
-        if (r1.ok) appts = await r1.json();
+        var nextAppts = r1.ok ? await r1.json() : appts;
         var rL = await api("/leaves?select=id,date,name,type&date=eq." + curDate);
-        if (rL.ok) dayLeaves = await rL.json();
+        var nextLeaves = rL.ok ? await rL.json() : dayLeaves;
         var rM = await api("/memos?select=id,date,author,content,is_important" +
           "&date=eq." + curDate + "&order=is_important.desc,id.desc");
-        if (rM.ok) todayMemos = await rM.json();
-        var rC = await api("/appointment_configs?select=date,day_memo,dr_slots,dr_slots_pm&date=eq." + curDate);
+        var nextMemos = rM.ok ? await rM.json() : todayMemos;
+        var rC = await api(
+          "/appointment_configs?select=date,day_memo,dr_slots,dr_slots_pm" +
+          "&date=eq." + curDate
+        );
+        var cfgs = rC.ok ? await rC.json() : new Array();
+
+        var snap = JSON.stringify({
+          d: curDate, a: nextAppts, l: nextLeaves, m: nextMemos, c: cfgs
+        });
+        if (!forceMaster && snap === lastPollSnapshot) {
+          document.getElementById("status").innerText = "";
+          return;
+        }
+        lastPollSnapshot = snap;
+        appts = nextAppts;
+        dayLeaves = nextLeaves;
+        todayMemos = nextMemos;
+
         if (rC.ok) {
-          var cfgs = await rC.json();
           var firstCfg = cfgs.at(0);
           document.getElementById("day-memo-disp").innerText =
             (firstCfg && firstCfg.day_memo) ? firstCfg.day_memo : "なし";
           if (firstCfg && firstCfg.dr_slots) {
             manualOverride = true;
             drSlotsAm = Number(firstCfg.dr_slots || 3);
-            drSlotsPm = Number(firstCfg.dr_slots_pm != null ? firstCfg.dr_slots_pm : drSlotsAm);
+            drSlotsPm = Number(
+              firstCfg.dr_slots_pm != null ? firstCfg.dr_slots_pm : drSlotsAm
+            );
           } else manualOverride = false;
         }
         renderBoard();
@@ -1431,10 +1519,13 @@
     jumpToday();
     setInterval(function() {
       if (document.hidden) return;
+      if (isRoomModalOpenForPoll()) return;
+      if (!isClinicActiveHours()) return;
+      if (isClosed(getTodayStr()) && curDate === getTodayStr()) return;
       loadAll(false);
-    }, 15000);
+    }, 45000);
     document.addEventListener("visibilitychange", function() {
-      if (!document.hidden) loadAll(true);
+      if (!document.hidden && !isRoomModalOpenForPoll()) loadAll(true);
     });
   </script>
 </body>
