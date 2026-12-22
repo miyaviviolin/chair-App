@@ -296,25 +296,28 @@
     <div class="top-bar">
       <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
         <span class="title-pill">🩺 診療室サポート（Dr枠）</span>
-        <button type="button" class="btn" style="padding:6px 10px; font-size:13px;" onclick="shiftDate(-1)">◀ 前日</button>
+        <button type="button" class="btn" style="padding:6px 10px; font-size:13px;"
+          onclick="shiftDate(-1)">◀ 前日</button>
         <span class="date-pill" id="cur-date-disp">読み込み中...</span>
-        <button type="button" class="btn" style="padding:6px 10px; font-size:13px;" onclick="shiftDate(1)">翌日 ▶</button>
-        <button type="button" class="btn btn-primary" style="padding:6px 10px; font-size:12.5px;" onclick="jumpToday()">本日</button>
+        <button type="button" class="btn" style="padding:6px 10px; font-size:13px;"
+          onclick="shiftDate(1)">翌日 ▶</button>
+        <button type="button" class="btn btn-primary"
+          style="padding:6px 10px; font-size:12.5px;" onclick="jumpToday()">本日</button>
         <span id="day-badge"
-              style="display:none; font-weight:900; font-size:13px; padding:5px 10px;
-                     border-radius:8px; background:#fff5f5; color:#e53e3e; border:1px solid #feb2b2;"></span>
+          style="display:none; font-weight:900; font-size:13px; padding:5px 10px;
+                 border-radius:8px; background:#fff5f5; color:#e53e3e;
+                 border:1px solid #feb2b2;"></span>
         <span id="dr-pt-badge"
-              style="font-weight:900; font-size:13px; padding:6px 10px; border-radius:9px;
-                     background:#fff; color:#2b6cb0; border:1.5px solid #90cdf4;">Dr担当 0名</span>
+          style="font-weight:900; font-size:13px; padding:6px 10px; border-radius:9px;
+                 background:#fff; color:#2b6cb0; border:1.5px solid #90cdf4;">Dr担当 0名</span>
       </div>
       <div style="display:flex; align-items:center; gap:8px;">
         <span style="font-size:11.5px; font-weight:bold; color:#4a5568;">
           ※受付で来院済（濃色表示）の枠をタップで診察画面を開きます
         </span>
-        <button type="button" class="btn" onclick="loadAll()">🔄 更新</button>
+        <button type="button" class="btn" onclick="loadAll(true)">🔄 更新</button>
       </div>
     </div>
-
     <div class="info-strip">
       <div class="info-card memo-card">
         <div class="info-card-title"><span>📌 本日の申し送り・年休スタッフ</span></div>
@@ -336,14 +339,12 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:4px;">
       <div style="width:90px;"></div>
       <div style="font-size:11.5px; color:#5a7594; font-weight:bold;">
-        Ver.1.4.4　© 2026 Fukui Dental Clinic. All Rights Reserved.
+        Ver.1.4.5　© 2026 Fukui Dental Clinic. All Rights Reserved.
       </div>
-      <button type="button" class="btn" style="padding:4px 9px; font-size:11.5px;" onclick="openClinicReauth()">🔑 再認証</button>
+      <button type="button" class="btn" style="padding:4px 9px; font-size:11.5px;"
+        onclick="openClinicReauth()">🔑 再認証</button>
     </div>
   </div>
-
-
-
 
 
 
@@ -1268,8 +1269,10 @@
         return;
       }
       box.innerHTML = '<span style="font-size:12px;color:#718096;">検索中...</span>';
-      var res = await api("/appointments?chart_no=eq." + encodeURIComponent(chartNo) +
-        "&date=gte." + curDate + "&order=date.asc,start_time.asc&limit=20");
+      var qUrl = "/appointments?select=id,date,start_time,lane&chart_no=eq." +
+        encodeURIComponent(chartNo) + "&date=gte." + curDate +
+        "&order=date.asc,start_time.asc&limit=20";
+      var res = await api(qUrl);
       if (!res.ok) {
         box.innerHTML = '<span style="color:#e53e3e;font-size:12px;">取得エラー</span>';
         return;
@@ -1282,8 +1285,11 @@
       }
       box.innerHTML = rows.map(function(r) {
         var isDh = String(r.lane || "").indexOf("DH") === 0;
-        var tag = isDh ? '<span class="lane-tag-dh">DH枠</span>' : '<span class="lane-tag-dr">Dr枠</span>';
-        return '<div class="other-appt-item"><span>' + formatDateWithDow(r.date) + ' ' + r.start_time + '</span>' + tag + '</div>';
+        var tag = isDh
+          ? '<span class="lane-tag-dh">DH枠</span>'
+          : '<span class="lane-tag-dr">Dr枠</span>';
+        return '<div class="other-appt-item"><span>' +
+          formatDateWithDow(r.date) + ' ' + r.start_time + '</span>' + tag + '</div>';
       }).join("");
     }
     async function saveExplainOnly() {
@@ -1297,7 +1303,7 @@
       });
       if (!res.ok) return alert("保存エラー: " + await res.text());
       alert("本日の説明内容を記録しました！");
-      closeRoomModal(); loadAll();
+      closeRoomModal(); loadAll(false);
     }
     async function sendNextOrderToReception() {
       if (!activeAppt) return;
@@ -1317,7 +1323,7 @@
       });
       if (!res.ok) return alert("送信エラー: " + await res.text());
       alert("予約管理アプリへ次回治療内容を送信しました！\n\n" + orderTag);
-      closeRoomModal(); loadAll();
+      closeRoomModal(); loadAll(false);
     }
     function shiftDate(days) {
       var step = days >= 0 ? 1 : -1;
@@ -1328,7 +1334,7 @@
         guard++;
       }
       curDate = target;
-      loadAll();
+      loadAll(false);
     }
     function jumpToday() {
       var target = getTodayStr();
@@ -1338,27 +1344,38 @@
         guard++;
       }
       curDate = target;
-      loadAll();
+      loadAll(false);
     }
-    async function loadAll() {
+    var isLoadingAll = false;
+    var masterLoaded = false;
+
+    async function loadAll(forceMaster) {
       if (!getClinicPass()) return;
+      if (isLoadingAll) return;
+      isLoadingAll = true;
       try {
         if (!curDate) curDate = getTodayStr();
-        var rCd = await api("/closed_days?select=*");
-        if (rCd.ok) {
-          var cdRows = await rCd.json();
-          customClosed = {};
-          cdRows.forEach(function(item) { Reflect.set(customClosed, item.date, item.is_closed); });
+        if (!masterLoaded || forceMaster) {
+          var rCd = await api("/closed_days?select=date,is_closed");
+          if (rCd.ok) {
+            var cdRows = await rCd.json();
+            customClosed = {};
+            cdRows.forEach(function(item) { Reflect.set(customClosed, item.date, item.is_closed); });
+          }
+          var rS = await api("/staff?select=id,name,role");
+          if (rS.ok) staffs = await rS.json();
+          masterLoaded = true;
         }
-        var r1 = await api("/appointments?date=eq." + curDate + "&order=start_time.asc,id.asc");
+        var apptCols = "id,date,start_time,duration,lane,chart_no,patient_name,part,treatment,note";
+        var r1 = await api("/appointments?select=" + apptCols +
+          "&date=eq." + curDate + "&order=start_time.asc,id.asc");
         if (r1.ok) appts = await r1.json();
-        var rS = await api("/staff?select=*");
-        if (rS.ok) staffs = await rS.json();
-        var rL = await api("/leaves?date=eq." + curDate);
+        var rL = await api("/leaves?select=id,date,name,type&date=eq." + curDate);
         if (rL.ok) dayLeaves = await rL.json();
-        var rM = await api("/memos?date=eq." + curDate + "&order=is_important.desc,id.desc");
+        var rM = await api("/memos?select=id,date,author,content,is_important" +
+          "&date=eq." + curDate + "&order=is_important.desc,id.desc");
         if (rM.ok) todayMemos = await rM.json();
-        var rC = await api("/appointment_configs?date=eq." + curDate);
+        var rC = await api("/appointment_configs?select=date,day_memo,dr_slots,dr_slots_pm&date=eq." + curDate);
         if (rC.ok) {
           var cfgs = await rC.json();
           var firstCfg = cfgs.at(0);
@@ -1372,9 +1389,20 @@
         }
         renderBoard();
         document.getElementById("status").innerText = "";
-      } catch (e) { document.getElementById("status").innerText = "通信エラー: " + e.message; }
+      } catch (e) {
+        document.getElementById("status").innerText = "通信エラー: " + e.message;
+      } finally {
+        isLoadingAll = false;
+      }
     }
-    jumpToday(); setInterval(loadAll, 6000);
+    jumpToday();
+    setInterval(function() {
+      if (document.hidden) return;
+      loadAll(false);
+    }, 15000);
+    document.addEventListener("visibilitychange", function() {
+      if (!document.hidden) loadAll(true);
+    });
   </script>
 </body>
 </html>
