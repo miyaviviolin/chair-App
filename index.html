@@ -29,7 +29,7 @@
 
 
   <!-- ここから c-2 -->
-  <!-- ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● -->
+  <!-- ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● -->
   <style>
     * { box-sizing: border-box; font-family: sans-serif; }
     html, body { margin: 0; padding: 0; background: #ebf4ff; color: #1a365d;
@@ -63,6 +63,14 @@
                  border-color: #285e61 !important; color: #fff !important; }
     .btn-orange { background: #dd6b20 !important;
                   border-color: #c05621 !important; color: #fff !important; }
+    .btn-top-refresh { padding: 8px 14px !important; font-size: 14px !important;
+                       border-radius: 11px !important; font-weight: 900 !important;
+                       background: linear-gradient(180deg, #ffffff 0%, #dbeafe 100%) !important;
+                       color: #1e40af !important; border: 2px solid #3b82f6 !important;
+                       border-bottom: 4px solid #1d4ed8 !important;
+                       box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25), inset 0 1px 0 #ffffff !important;
+                       transform: translateY(-1px); }
+    .btn-top-refresh:active { transform: translateY(2px); border-bottom-width: 2px !important; }
     .info-strip { display: flex; gap: 8px; margin-bottom: 8px;
                   flex-wrap: wrap; }
     .info-card { flex: 1; min-width: 260px; background: #ffffff;
@@ -81,6 +89,7 @@
                   border: 1px solid #feb2b2; padding: 1px 7px;
                   border-radius: 6px; font-size: 11px; font-weight: bold;
                   margin: 1px 3px 1px 0; }
+
 
   
 
@@ -127,7 +136,7 @@
 
 
   <!-- ここから c-4 -->
-  <!-- ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● -->
+  <!-- ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●● -->
   <style>
     .modal {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
@@ -163,7 +172,8 @@
       border-radius: 12px; padding: 8px 10px;
     }
     .sec-box.blue-box { border-color: #90cdf4; background: #f7fbff; }
-    .sec-box.amber-box { border-color: #f6ad55; background: #fffbeb; }
+    .sec-box.amber-box { border-color: #f6ad55; background: #fffbeb; transition: box-shadow 0.15s, border-color 0.15s; }
+    .sec-box.amber-box.part-target-active { border: 2.5px solid #dd6b20; box-shadow: 0 0 0 3px rgba(237, 137, 54, 0.28); }
     .sec-box.tech-box {
       border: 2px dashed #a0aec0; background: #f8fafc;
       min-height: 110px; display: flex; flex-direction: column;
@@ -207,15 +217,24 @@
     }
     @media (max-width: 720px) { .tx-work-grid { grid-template-columns: 1fr; } }
     .cat-col {
-      display: flex; flex-direction: column; gap: 4px; background: #edf2f7;
-      padding: 5px; border-radius: 9px; border: 1px solid #cbd5e0; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 5px; background: #edf2f7;
+      padding: 6px; border-radius: 9px; border: 1px solid #cbd5e0; overflow-y: auto;
     }
     .tab-btn {
-      width: 100%; text-align: left; padding: 6px 7px; font-size: 11.5px;
-      font-weight: bold; border-radius: 7px; border: 1px solid #cbd5e0;
-      background: #fff; cursor: pointer; white-space: nowrap;
+      width: 100%; text-align: center; padding: 7px 4px; font-size: 12.5px;
+      font-weight: 900; letter-spacing: 0.3px; border-radius: 8px;
+      border: 1px solid #cbd5e0; border-bottom: 2.5px solid #94a3b8;
+      background: linear-gradient(180deg, #ffffff 0%, #edf2f7 100%);
+      color: #1a365d; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      cursor: pointer; white-space: nowrap; transition: transform 0.06s, box-shadow 0.06s;
     }
-    .tab-btn.active { background: #2b6cb0; color: #fff; border-color: #1a365d; }
+    .tab-btn:active { transform: translateY(1px); border-bottom-width: 1px; box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
+    .tab-btn.active {
+      background: linear-gradient(180deg, #3182ce 0%, #2b6cb0 100%);
+      color: #fff; border-color: #1a365d; border-bottom: 2.5px solid #1a365d;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.25), 0 2px 4px rgba(43,108,176,0.3);
+    }
+    .tab-btn.tab-dh-big { padding: 14px 4px; font-size: 14px; font-weight: 900; }
     .mid-col {
       background: #f8fafc; border: 1px solid #bee3f8; border-radius: 9px;
       padding: 7px; display: flex; flex-direction: column; overflow-y: auto;
@@ -223,8 +242,12 @@
     .dec-col {
       background: #fffbeb; border: 1.5px solid #fbd38d; border-radius: 9px;
       padding: 7px; display: flex; flex-direction: column; gap: 6px;
+      transition: box-shadow 0.15s, border-color 0.15s;
     }
+    .dec-col.part-target-active { border: 2.5px solid #2b6cb0; box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.22); }
     .v-stack { display: flex; flex-direction: column; gap: 5px; }
+    .dh-2col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .dh-2col-grid .p-chip { text-align: center; padding: 7px 4px; }
     .p-chip {
       width: 100%; text-align: left; padding: 6px 9px; font-size: 12px;
       font-weight: bold; border-radius: 7px; border: 1px solid #bee3f8;
@@ -236,7 +259,8 @@
     .rct-2col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
     .rct-rcf-row { display: flex; justify-content: center; }
     .rct-rcf-btn { width: 78% !important; text-align: center !important; }
-    .surg-top-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 5px; margin-bottom: 5px; }
+    .surg-top-grid { display: grid; grid-template-columns: 1.1fr 1.2fr; grid-template-rows: 1fr 1fr 1fr; gap: 5px; margin-bottom: 6px; }
+    .surg-ext-tall { grid-column: 2; grid-row: 1 / 3; display: flex; align-items: center; justify-content: center; font-size: 16px !important; font-weight: 900 !important; text-align: center !important; }
     .pro-v-group {
       background: #fff; border: 1px solid #cbd5e0; border-radius: 7px;
       padding: 5px; display: flex; flex-direction: column; gap: 4px;
@@ -309,7 +333,6 @@
       padding: 22px; text-align: center; box-shadow: 0 16px 36px rgba(0,0,0,0.3);
     }
   </style>
-</head>
 
 
 
@@ -341,7 +364,8 @@
         <span style="font-size:11.5px; font-weight:bold; color:#4a5568;">
           ※受付で来院済（ID緑背景）の枠をタップで診察画面を開きます
         </span>
-        <button type="button" class="btn" onclick="loadAll(true)">🔄 更新</button>
+        <button type="button" class="btn btn-top-refresh" id="manual-refresh-btn"
+          onclick="manualRefreshRoomBoard()">🔄 更新</button>
       </div>
     </div>
     <div class="info-strip">
@@ -415,42 +439,50 @@
             <div class="readonly-box" id="rm-today-tx"
                  style="background:#ebf8ff; color:#1a365d; font-size:14.5px;"></div>
           </div>
-          <div class="sec-box amber-box" style="flex:1; display:flex; flex-direction:column;">
+          <div class="sec-box amber-box" id="explain-sec-box" style="flex:1; display:flex; flex-direction:column;">
             <div class="sec-lbl" style="color:#b7791f;">
-              <span>💬 個別の説明内容（実施処置・説明メモ）</span>
+              <span>💬 個別の説明内容（タップで部位入力先）</span>
             </div>
             <textarea id="rm-explain"
                       style="flex:1; min-height:130px; border-color:#f6ad55;"
-                      placeholder="実際に行った治療内容や説明事項を記入"></textarea>
+                      onfocus="setPartInputTarget('explain')"
+                      onclick="setPartInputTarget('explain')"
+                      placeholder="実際に行った治療内容や説明事項を記入（ここをタップ中は右上の部位選択が反映されます）"></textarea>
           </div>
         </div>
-
         <div class="room-col">
           <div class="sec-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:6px; flex-wrap:wrap;">
-              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; gap:4px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
                 <button type="button" class="btn" id="perm-mode-btn"
-                        style="padding:4px 9px; font-size:12px; background:#3182ce; color:#fff;"
+                        style="padding:4px 8px; font-size:11.5px; background:#3182ce; color:#fff;"
                         onclick="setToothChartMode('perm')">永久歯</button>
                 <button type="button" class="btn" id="dec-mode-btn"
-                        style="padding:4px 9px; font-size:12px;"
+                        style="padding:4px 8px; font-size:11.5px;"
                         onclick="setToothChartMode('dec')">乳歯</button>
                 <button type="button" class="btn" id="imp-mode-btn"
-                        style="padding:4px 9px; font-size:12px;"
+                        style="padding:4px 8px; font-size:11.5px;"
                         onclick="setToothChartMode('imp')">インプラント</button>
-                <span style="font-size:12px; font-weight:900; color:#2b6cb0; margin-left:4px;">
+                <span id="part-target-badge"
+                      style="font-size:11px; font-weight:900; padding:2px 6px; border-radius:5px;
+                             background:#ebf8ff; color:#2b6cb0; border:1px solid #90cdf4;">
+                  反映先：次回指示
+                </span>
+                <span style="font-size:12px; font-weight:900; color:#2b6cb0;">
                   選択：<span id="part-preview" class="dental-sym">なし</span>
                 </span>
               </div>
-              <div style="display:flex; align-items:center; gap:4px;">
+              <div style="display:flex; align-items:center; gap:3px;">
                 <button type="button" class="btn arch-region-btn" data-arch="全顎"
-                        style="padding:4px 9px; font-size:12px;" onclick="setWholeArch('全顎')">全顎</button>
+                        style="padding:4px 7px; font-size:11.5px;" onclick="setWholeArch('全顎')">全顎</button>
                 <button type="button" class="btn arch-region-btn" data-arch="上顎"
-                        style="padding:4px 9px; font-size:12px;" onclick="setWholeArch('上顎')">上顎</button>
+                        style="padding:4px 7px; font-size:11.5px;" onclick="setWholeArch('上顎')">上顎</button>
                 <button type="button" class="btn arch-region-btn" data-arch="下顎"
-                        style="padding:4px 9px; font-size:12px;" onclick="setWholeArch('下顎')">下顎</button>
+                        style="padding:4px 7px; font-size:11.5px;" onclick="setWholeArch('下顎')">下顎</button>
+                <button type="button" class="btn arch-region-btn" data-arch="上下顎"
+                        style="padding:4px 7px; font-size:11.5px;" onclick="setWholeArch('上下顎')">上下顎</button>
                 <button type="button" class="btn"
-                        style="padding:6px 12px; font-size:12.5px; background:#fff5f5; border-color:#feb2b2; color:#c53030;"
+                        style="padding:5px 10px; font-size:12px; background:#fff5f5; border-color:#feb2b2; color:#c53030;"
                         onclick="clearTeeth()">クリア</button>
               </div>
             </div>
@@ -470,17 +502,16 @@
           <div class="tx-work-grid" style="flex:1;">
             <div class="cat-col" id="cat-tabs">
               <div style="font-size:10.5px; font-weight:900; color:#4a5568; text-align:center;">▼ 大項目</div>
-              <button type="button" class="tab-btn active" id="tab-pro" onclick="switchCat('pro', this)">👑 補綴・印象</button>
-              <button type="button" class="tab-btn" id="tab-rct" onclick="switchCat('rct', this)">🩺 根治・充填</button>
-              <button type="button" class="tab-btn" id="tab-surg" onclick="switchCat('surg', this)">🔪 外科</button>
-              <button type="button" class="tab-btn" id="tab-de" onclick="switchCat('de', this)">😁 義歯</button>
-              <button type="button" class="tab-btn" id="tab-tmj" onclick="switchCat('tmj', this)">🦴 TMJ</button>
-              <button type="button" class="tab-btn" id="tab-wh" onclick="switchCat('wh', this)">✨ W</button>
-              <button type="button" class="tab-btn" id="tab-dh" onclick="switchCat('dh', this)">🦷 DH処置</button>
-              <button type="button" class="tab-btn" id="tab-short" onclick="switchCat('short', this)">⏱️ 短時間</button>
-              <button type="button" class="tab-btn" id="tab-dec" style="display:none;" onclick="switchCat('dec', this)">🍼 乳歯処置</button>
+              <button type="button" class="tab-btn active" id="tab-pro" onclick="switchCat('pro', this)">補綴・imp</button>
+              <button type="button" class="tab-btn" id="tab-rct" onclick="switchCat('rct', this)">RCT・充填</button>
+              <button type="button" class="tab-btn" id="tab-surg" onclick="switchCat('surg', this)">外科</button>
+              <button type="button" class="tab-btn" id="tab-de" onclick="switchCat('de', this)">義歯</button>
+              <button type="button" class="tab-btn" id="tab-tmj" onclick="switchCat('tmj', this)">TMJ</button>
+              <button type="button" class="tab-btn" id="tab-wh" onclick="switchCat('wh', this)">W</button>
+              <button type="button" class="tab-btn tab-dh-big" id="tab-dh" onclick="switchCat('dh', this)">DH</button>
+              <button type="button" class="tab-btn" id="tab-short" onclick="switchCat('short', this)">短時間</button>
+              <button type="button" class="tab-btn" id="tab-dec" style="display:none; border-color:#fbb6ce;" onclick="switchCat('dec', this)">乳歯処置</button>
             </div>
-
             <div class="mid-col">
               <div class="sec-lbl" style="margin-bottom:5px;">
                 <span id="tx-step-lbl">▼ 中項目</span>
@@ -491,9 +522,11 @@
               <div id="preset-area" style="flex:1;"></div>
             </div>
 
-            <div class="dec-col">
+            <div class="dec-col part-target-active" id="next-tx-dec-col">
               <div class="sec-lbl" style="color:#b7791f; margin:0;"><span>▼ 決定内容・自由入力</span></div>
               <textarea id="rm-next-tx" rows="3" style="border-color:#f6ad55;"
+                        onfocus="setPartInputTarget('next')"
+                        onclick="setPartInputTarget('next')"
                         placeholder="処置を選択または直接入力" oninput="onTxManualInput()"></textarea>
               <div class="sec-lbl" style="color:#2b6cb0; margin:2px 0 0;"><span>所要時間（分）</span></div>
               <div class="dur-custom-grid" id="dur-btn-row"></div>
@@ -537,6 +570,7 @@
     </div>
   </div>
   <div class="auth-overlay" id="clinic-auth-modal"></div>
+
 
 
 
@@ -897,12 +931,17 @@
 
 
     // ここから c-9
-    // ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+    // ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
     var PRESETS = {
       dh: new Array(
-        { name: "メンテ", min: 30, dh: true }, { name: "メンテ", min: 45, dh: true }, { name: "メンテ", min: 60, dh: true },
-        { name: "F（フッ素）", min: 30, dh: true }, { name: "P検+SRP", min: 30, dh: true }, { name: "SRP", min: 30, dh: true },
-        { name: "+Sp", sub: true }, { name: "+F", sub: true }, { name: "+Hys", sub: true }, { name: "+シーラント", sub: true }
+        { name: "メンテ", min: 30, dh: true },
+        { name: "F", min: 30, dh: true },
+        { name: "P検+SRP", min: 30, dh: true },
+        { name: "SRP", min: 30, dh: true },
+        { name: "+Sp", sub: true },
+        { name: "+F", sub: true },
+        { name: "+Hys", sub: true },
+        { name: "+シーラント", sub: true }
       ),
       rct: new Array(
         { name: "抜髄", min: 30 }, { name: "感根処", min: 30 },
@@ -923,10 +962,10 @@
       ),
       tmj: new Array(
         { name: "顎いたい", min: 30 }, { name: "副子トラブル", min: 15 }, { name: "顎ようす", min: 15 },
-        { name: "副子印象", min: 30 }, { name: "副子set", min: 15 }
+        { name: "副子imp", min: 30 }, { name: "副子set", min: 15 }
       ),
       wh: new Array(
-        { name: "Wトレー用印象", min: 30 }, { name: "W開始", min: 30 }, { name: "W確認", min: 30 }
+        { name: "Wトレー用imp", min: 30 }, { name: "W開始", min: 30 }, { name: "W確認", min: 30 }
       ),
       short: new Array(
         { name: "Hys処", min: 10 }, { name: "Sp", min: 10 }, { name: "抜糸", min: 10 },
@@ -937,8 +976,39 @@
         { name: "CR", min: 30 }, { name: "インレーimp", min: 30 }, { name: "インレーset", min: 30 }, { name: "抜いてほしい", min: 30 }
       )
     };
-    var deArch = "";
     var isImplant1stMode = false;
+    var partInputTarget = "next";
+    var lastAppliedExplainPrefix = "";
+    function setPartInputTarget(target) {
+      var nextMode = (target === "explain") ? "explain" : "next";
+      if (partInputTarget !== nextMode) {
+        selectedTeeth = new Array();
+        wholeArchLabel = "";
+        lastAppliedPartPrefix = "";
+        lastAppliedExplainPrefix = "";
+        updatePartPreview();
+      }
+      partInputTarget = nextMode;
+      var exBox = document.getElementById("explain-sec-box");
+      var nxtBox = document.getElementById("next-tx-dec-col");
+      var badge = document.getElementById("part-target-badge");
+      if (exBox) exBox.classList.toggle("part-target-active", nextMode === "explain");
+      if (nxtBox) nxtBox.classList.toggle("part-target-active", nextMode === "next");
+      if (badge) {
+        if (nextMode === "explain") {
+          badge.innerText = "反映先：個別説明欄";
+          badge.style.background = "#feebc8";
+          badge.style.color = "#9c4221";
+          badge.style.borderColor = "#dd6b20";
+        } else {
+          badge.innerText = "反映先：次回指示";
+          badge.style.background = "#ebf8ff";
+          badge.style.color = "#2b6cb0";
+          badge.style.borderColor = "#90cdf4";
+        }
+      }
+    }
+
     function initDentalGrid() {
       var up = isDeciduousMode
         ? new Array("URE", "URD", "URC", "URB", "URA", "ULA", "ULB", "ULC", "ULD", "ULE")
@@ -972,7 +1042,9 @@
       document.getElementById("tab-dec").style.display = isDeciduousMode ? "inline-block" : "none";
       initDentalGrid();
     }
+
     function maybeRollToNextPartSegment() {
+      if (partInputTarget === "explain") return;
       if (!currentSegmentHasTx) return;
       var el = document.getElementById("rm-next-tx"), curAll = el.value.trim();
       if (!curAll) { currentSegmentHasTx = false; return; }
@@ -984,7 +1056,32 @@
       document.getElementById("add-second-tx-btn").style.display = "none";
       switchCat(currentCat, null);
     }
+    function syncPartToExplain() {
+      var newPart = formatTeethLabel();
+      var el = document.getElementById("rm-explain");
+      if (!el) return;
+      var lines = el.value ? el.value.split("\n") : new Array();
+      var lastLine = lines.length ? lines.at(-1) : "";
+      if (lastAppliedExplainPrefix && lastLine.indexOf(lastAppliedExplainPrefix + " ") === 0) {
+        lastLine = lastLine.slice(lastAppliedExplainPrefix.length + 1);
+      } else if (lastAppliedExplainPrefix && lastLine === lastAppliedExplainPrefix) {
+        lastLine = "";
+      }
+      var updatedLast = newPart ? (lastLine ? (newPart + " " + lastLine) : newPart) : lastLine;
+      if (lines.length === 0) {
+        el.value = updatedLast;
+      } else {
+        lines.splice(lines.length - 1, 1, updatedLast);
+        el.value = lines.join("\n");
+      }
+      lastAppliedExplainPrefix = newPart;
+    }
+
     function syncPartToNextTx() {
+      if (partInputTarget === "explain") {
+        syncPartToExplain();
+        return;
+      }
       var newPart = formatTeethLabel(), el = document.getElementById("rm-next-tx"), cur = el.value;
       if (txStep === 2 && firstTxLine) {
         var pre = firstTxLine + "\n", l2 = (cur.indexOf(pre) === 0) ? cur.slice(pre.length) : "";
@@ -1052,7 +1149,7 @@
 
 
     // ここから c-10
-    // ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+    // ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
     function setNextRole(role) {
       var r = (role === "DH") ? "DH" : "DR";
       var inp = document.getElementById("rm-next-role");
@@ -1083,23 +1180,21 @@
       }
       setDuration(selectedDuration);
     }
-    function setDeArch(val) {
-      deArch = (deArch === val) ? "" : val;
-      var cur = document.getElementById("rm-next-tx").value.trim();
-      if (cur) {
-        var base = cur.replace(/^(上顎|下顎|上下顎)\s+/, "");
-        setNextTx(deArch ? (deArch + " " + base) : base);
-      }
-      switchCat("de", null);
-    }
     function appendSubToTx(tagTxt) {
       var el = document.getElementById("rm-next-tx"), cur = el.value.trim();
       if (!cur) setNextTx(tagTxt);
       else if (cur.indexOf(tagTxt) === -1) el.value = cur + " " + tagTxt;
     }
+
     function renderProMatrix() {
       function b(col, val, lbl, extraCls) {
-        var isAct = (Reflect.get(proSel, col) === val);
+        var cur = Reflect.get(proSel, col) || "";
+        var isAct = false;
+        if (col === "item" && (val === "ファイバーコア" || val === "Tec")) {
+          isAct = cur.split("+").indexOf(val) !== -1;
+        } else {
+          isAct = (cur === val);
+        }
         var cls = "pro-btn" + (isAct ? " active" : "") + (extraCls ? " " + extraCls : "");
         return '<button type="button" class="' + cls +
           '" onclick="pickPro(\'' + col + '\',\'' + val + '\')">' +
@@ -1111,7 +1206,7 @@
             '<div class="pro-btn-row">' +
               b("pre", "除去して", "除去して") + b("pre", "形成して", "形成して") + b("pre", "", "―") +
             '</div></div>' +
-          '<div class="pro-v-group"><div class="pro-v-lbl">② 補綴物</div>' +
+          '<div class="pro-v-group"><div class="pro-v-lbl">② 補綴物（ファイバーコア・Tec併用可）</div>' +
             '<div class="pro-item-grid">' +
               b("item", "CAD In", "CAD In") + b("item", "CAD 冠", "CAD 冠") +
               b("item", "ファイバーコア", "ファイバー<br>コア", "pro-core-tall") +
@@ -1125,8 +1220,21 @@
         '</div>';
     }
     function pickPro(col, val) {
-      var curV = Reflect.get(proSel, col);
-      Reflect.set(proSel, col, (curV === val && val !== "") ? "" : val);
+      var curV = Reflect.get(proSel, col) || "";
+      if (col === "item" && (val === "ファイバーコア" || val === "Tec")) {
+        var list = curV ? curV.split("+").filter(function(x) {
+          return x === "ファイバーコア" || x === "Tec";
+        }) : new Array();
+        var idx = list.indexOf(val);
+        if (idx !== -1) list.splice(idx, 1);
+        else list.push(val);
+        var ordered = new Array("ファイバーコア", "Tec").filter(function(k) {
+          return list.indexOf(k) !== -1;
+        });
+        Reflect.set(proSel, col, ordered.join("+"));
+      } else {
+        Reflect.set(proSel, col, (curV === val && val !== "") ? "" : val);
+      }
       var p = new Array(proSel.pre, proSel.item, proSel.act, proSel.opt).filter(Boolean);
       syncImplant1stOptionUI(false);
       setNextTx(p.join(" "));
@@ -1142,9 +1250,10 @@
       }
       function ib(val, minVal, extraCls) {
         var cls = "p-chip" + (rctSel.item === val ? " active-chip" : "") + (extraCls ? " " + extraCls : "");
+        var minTag = (minVal && minVal !== 30) ? (" (" + minVal + ")") : "";
         return '<button type="button" class="' + cls +
           '" onclick="pickRctItem(\'' + val + '\',' + minVal + ')">' +
-          val + ' (' + minVal + ')</button>';
+          val + minTag + '</button>';
       }
       document.getElementById("preset-area").innerHTML =
         '<div class="v-stack">' +
@@ -1185,16 +1294,16 @@
       var list = Reflect.get(PRESETS, "surg") || new Array();
       var topGrid =
         '<div class="surg-top-grid">' +
-          '<div></div>' +
           '<button type="button" class="p-chip sub" style="text-align:center;" onclick="appendSubToTx(\'+切開\')">+切開</button>' +
-          '<button type="button" class="p-chip" onclick="pickSurgItem(\'Ext\',30)">Ext (30)</button>' +
+          '<button type="button" class="p-chip surg-ext-tall" onclick="pickSurgItem(\'Ext\',30)">Ext</button>' +
           '<button type="button" class="p-chip sub" style="text-align:center;" onclick="appendSubToTx(\'+剥離\')">+剥離</button>' +
-          '<button type="button" class="p-chip" onclick="pickSurgItem(\'残根Ext\',30)">残根Ext (30)</button>' +
           '<button type="button" class="p-chip sub" style="text-align:center;" onclick="appendSubToTx(\'+全部\')">+全部</button>' +
+          '<button type="button" class="p-chip" style="text-align:center;" onclick="pickSurgItem(\'残根Ext\',30)">残根Ext</button>' +
         '</div>';
       var restBtns = list.map(function(p) {
+        var minTag = (p.min && p.min !== 30) ? (" (" + p.min + ")") : "";
         return '<button type="button" class="p-chip" onclick="pickSurgItem(\'' + p.name + '\',' + p.min + ')">' +
-          p.name + ' (' + p.min + ')</button>';
+          p.name + minTag + '</button>';
       }).join("");
       document.getElementById("preset-area").innerHTML = topGrid + '<div class="v-stack">' + restBtns + '</div>';
     }
@@ -1219,25 +1328,24 @@
       if (cat === "rct") { renderRctMatrix(); return; }
       if (cat === "surg") { renderSurgMatrix(); return; }
       var list = Reflect.get(PRESETS, cat) || new Array();
-      var topHtml = "";
-      if (cat === "de") {
-        topHtml = '<div style="display:flex; gap:4px; margin-bottom:6px;">' +
-          new Array("上顎", "下顎", "上下顎").map(function(a) {
-            var act = (deArch === a) ? ' active-chip' : '';
-            return '<button type="button" class="p-chip' + act +
-              '" style="flex:1; text-align:center; padding:5px 2px;" ' +
-              'onclick="setDeArch(\'' + a + '\')">' + a + '</button>';
-          }).join("") + '</div>';
+      if (cat === "dh") {
+        var dhBtns = list.map(function(p, i) {
+          var cls = "p-chip" + (p.dh ? " dh" : "") + (p.sub ? " sub" : "");
+          return '<button type="button" class="' + cls + '" onclick="applyPreset(\'dh\',' + i + ')">' + p.name + '</button>';
+        }).join("");
+        document.getElementById("preset-area").innerHTML = '<div class="dh-2col-grid">' + dhBtns + '</div>';
+        return;
       }
       var optHolder = (cat === "de")
         ? '<div id="cat-opt-area" style="display:none; margin-top:6px;"></div>'
         : '';
-      document.getElementById("preset-area").innerHTML = topHtml +
+      document.getElementById("preset-area").innerHTML =
         '<div class="v-stack">' + list.map(function(p, i) {
+          var minTag = (p.min && p.min !== 30) ? (" (" + p.min + ")") : "";
           return '<button type="button" class="p-chip' +
             (p.dh ? ' dh' : '') + (p.sub ? ' sub' : '') +
             '" onclick="applyPreset(\'' + cat + '\',' + i + ')">' +
-            p.name + (p.min ? ' (' + p.min + ')' : '') + '</button>';
+            p.name + minTag + '</button>';
         }).join("") + '</div>' + optHolder;
     }
     function applyPreset(cat, idx) {
@@ -1257,13 +1365,13 @@
         el.value = el.value.trim() ? (el.value.trim() + " " + p.name) : p.name;
         return;
       }
-      var txName = (cat === "de" && deArch) ? (deArch + " " + p.name) : p.name;
       syncImplant1stOptionUI(false);
-      setNextTx(txName);
+      setNextTx(p.name);
       if (txStep === 1 && p.min) setDuration(p.min);
       setNextRole(p.dh ? "DH" : "DR");
     }
     function setNextTx(txt) {
+      setPartInputTarget("next");
       var el = document.getElementById("rm-next-tx"), part = formatTeethLabel();
       var full = (part && txt && txt.indexOf(part) !== 0) ? (part + " " + txt) : txt;
       el.value = (txStep === 2 && firstTxLine) ? (firstTxLine + "\n" + full) : full;
@@ -1301,7 +1409,9 @@
       var plan = document.getElementById("rm-today-tx").innerText.trim();
       var ex = document.getElementById("rm-explain");
       ex.value = ex.value.trim() ? (ex.value.trim() + "\n" + plan) : plan;
+      setPartInputTarget("explain");
     }
+
 
 
 
@@ -1309,18 +1419,20 @@
     // ここから c-11
     // ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
     async function openRoomModal(id) {
+      await syncBeforeAction();
       var a = appts.find(function(x) { return x.id === id; });
       if (!a) return;
       activeAppt = a; txStep = 1; firstTxLine = "";
-      lastAppliedPartPrefix = ""; currentSegmentHasTx = false;
+      lastAppliedPartPrefix = ""; lastAppliedExplainPrefix = "";
+      currentSegmentHasTx = false;
       proSel = { pre: "", item: "", act: "", opt: "" };
       rctSel = { pre: "", item: "" };
-      deArch = "";
       isImplantMode = false; isDeciduousMode = false;
       syncImplant1stOptionUI(false);
       initDentalGrid();
       switchCat("pro", document.getElementById("tab-pro"));
       clearTeeth(); setDuration(30);
+      setPartInputTarget("next");
       var rn = String(a.note || "");
       document.getElementById("rm-caution-tag").style.display =
         (rn.indexOf("【要注意】") !== -1) ? "inline-block" : "none";
@@ -1333,7 +1445,6 @@
       document.getElementById("rm-chart").innerText = a.chart_no || "";
       document.getElementById("rm-name").innerText = a.patient_name || "";
       document.getElementById("rm-note").innerText = cleanNote || "なし";
-
       document.getElementById("rm-today-tx").innerText =
         ((a.part ? a.part + " " : "") + (a.treatment || ""))
           .replace(/\n+/g, " / ");
@@ -1360,7 +1471,6 @@
       document.getElementById("room-modal").style.display = "none";
       activeAppt = null;
     }
-
     async function loadOtherAppointments(chartNo, currentId) {
       var box = document.getElementById("rm-other-appts");
       if (!chartNo || !/^\d+$/.test(chartNo)) {
@@ -1398,7 +1508,6 @@
           '</span>' + tag + '</div>';
       }).join("");
     }
-
     async function saveExplainOnly() {
       if (!activeAppt) return;
       var exTxt = document.getElementById("rm-explain").value.trim()
@@ -1439,7 +1548,6 @@
       alert("予約管理アプリへ次回治療内容を送信しました！\n\n" + orderTag);
       closeRoomModal(); loadAll(false);
     }
-
     function shiftDate(days) {
       var step = days >= 0 ? 1 : -1;
       var target = addDaysStr(curDate, step);
@@ -1464,15 +1572,46 @@
     var isLoadingAll = false;
     var masterLoaded = false;
     var lastPollSnapshot = "";
+    var lastSyncedAt = 0;
+    var ACTION_SYNC_INTERVAL_MS = 20000;
 
     function isRoomModalOpenForPoll() {
       var m = document.getElementById("room-modal");
       return Boolean(m && m.style.display === "flex");
     }
-    function isClinicActiveHours() {
-      var now = new Date();
-      var mins = now.getHours() * 60 + now.getMinutes();
-      return mins >= (7 * 60 + 30) && mins <= (20 * 60);
+
+    async function syncBeforeAction() {
+      if ((Date.now() - lastSyncedAt) >= ACTION_SYNC_INTERVAL_MS) {
+        lastPollSnapshot = "";
+        await loadAll(false);
+      }
+    }
+    async function manualRefreshRoomBoard() {
+      var btn = document.getElementById("manual-refresh-btn");
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = "🔄 更新中...";
+      }
+      try {
+        lastPollSnapshot = "";
+        await loadAll(true);
+        var stEl = document.getElementById("status");
+        if (stEl && !stEl.innerText) {
+          stEl.style.color = "#2b6cb0";
+          stEl.innerText = "✔ 最新の来院・予約状況に更新しました";
+          setTimeout(function() {
+            if (stEl.innerText === "✔ 最新の来院・予約状況に更新しました") {
+              stEl.innerText = "";
+              stEl.style.color = "#e53e3e";
+            }
+          }, 2500);
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = "🔄 更新";
+        }
+      }
     }
 
     async function loadAll(forceMaster) {
@@ -1513,6 +1652,7 @@
         var snap = JSON.stringify({
           d: curDate, a: nextAppts, l: nextLeaves, m: nextMemos, c: cfgs
         });
+        lastSyncedAt = Date.now();
         if (!forceMaster && snap === lastPollSnapshot) {
           document.getElementById("status").innerText = "";
           return;
@@ -1543,15 +1683,8 @@
       }
     }
     jumpToday();
-    setInterval(function() {
-      if (document.hidden) return;
-      if (isRoomModalOpenForPoll()) return;
-      if (!isClinicActiveHours()) return;
-      if (isClosed(getTodayStr()) && curDate === getTodayStr()) return;
-      loadAll(false);
-    }, 45000);
     document.addEventListener("visibilitychange", function() {
-      if (!document.hidden && !isRoomModalOpenForPoll()) loadAll(true);
+      if (!document.hidden && !isRoomModalOpenForPoll()) syncBeforeAction();
     });
   </script>
 </body>
