@@ -384,29 +384,29 @@
         <span id="dr-pt-badge"
           style="font-weight:900; font-size:13px; padding:6px 10px; border-radius:9px;
                  background:#fff; color:#2b6cb0; border:1.5px solid #90cdf4;">Dr担当 0名</span>
-      </div>
+      </div><!-- close top-bar-left -->
       <div style="display:flex; align-items:center; gap:8px;">
         <span style="font-size:11.5px; font-weight:bold; color:#4a5568;">
           ※受付で来院済（ID緑背景）の枠をタップで診察画面を開きます
         </span>
         <button type="button" class="btn btn-top-refresh" id="manual-refresh-btn"
           onclick="manualRefreshRoomBoard()">🔄 更新</button>
-      </div>
-    </div>
+      </div><!-- close top-bar-right -->
+    </div><!-- close top-bar -->
     <div class="info-strip">
       <div class="info-card memo-card">
         <div class="info-card-title"><span>📌 本日の申し送り・年休スタッフ</span></div>
         <div id="day-memo-disp" style="font-weight:900; color:#744210; margin-bottom:3px;">なし</div>
         <div id="leave-info-disp"></div>
-      </div>
+      </div><!-- close info-card-memo -->
       <div class="info-card">
         <div class="info-card-title">
           <span>📢 本日の伝達事項（閲覧専用）</span>
           <span id="memo-cnt-badge">0件</span>
-        </div>
+        </div><!-- close info-card-title -->
         <div id="today-memos-disp"><span style="color:#718096;">本日の伝達事項はありません</span></div>
-      </div>
-    </div>
+      </div><!-- close info-card-today -->
+    </div><!-- close info-strip -->
 
     <div id="status" style="color:#e53e3e; font-size:12px; font-weight:bold; text-align:center;"></div>
     <div class="board-wrap" id="board-wrap"></div>
@@ -414,13 +414,12 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:4px;">
       <div style="width:90px;"></div>
       <div style="font-size:11.5px; color:#5a7594; font-weight:bold;">
-        Ver.1.9.0　© 2026 Fukui Dental Clinic. All Rights Reserved.
+        Ver.1.9.1　© 2026 Fukui Dental Clinic. All Rights Reserved.
       </div>
       <button type="button" class="btn" style="padding:4px 9px; font-size:11.5px;"
         onclick="openClinicReauth()">🔑 再認証</button>
-    </div>
-  </div>
-
+    </div><!-- close footer-bar -->
+  </div><!-- close box -->
 
 
 
@@ -983,11 +982,11 @@
         { name: "ムシバ", min: 30 }, { name: "治療", min: 30 }
       ),
       surg: new Array(
-        { name: "インプラント1次", min: 60 }, { name: "インプラント2次", min: 30 },
-        { name: "トレー用印象", min: 30 }, { name: "上部構造印象", min: 30 },
-        { name: "上部構造set", min: 30 }, { name: "10N確認", min: 30 },
+        { name: "1次Ope", min: 60 }, { name: "2次Ope", min: 30 },
+        { name: "トレー用imp", min: 30 }, { name: "上部構造imp", min: 30 },
+        { name: "上部構造set", min: 30 }, { name: "10N", min: 30 },
         { name: "オーバーホール", min: 30 }, { name: "X-p(D)", min: 15 },
-        { name: "インプラント相談", min: 30 }, { name: "シムプラント説明", min: 30 }
+        { name: "Implant相談", min: 30 }, { name: "Simplant説明", min: 30 }
       ),
       de: new Array(
         { name: "個人トレー用imp", min: 30 },
@@ -1251,6 +1250,7 @@
 
 
 
+
     // ここから c-10
     // ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
     function setNextRole(role) {
@@ -1434,22 +1434,28 @@
           '<button type="button" class="p-chip sq-tall-btn" style="font-size:14px; font-weight:900;" onclick="pickSurgItem(\'apico\',30)">apico</button>' +
         '</div>';
       var rowMid =
-        '<div class="surg-3col-grid" style="margin-bottom:10px;">' +
+        '<div class="surg-3col-grid" style="margin-bottom:6px;">' +
           '<button type="button" class="p-chip" style="text-align:center;" onclick="pickSurgItem(\'残根Ext\',30)">残根Ext</button>' +
           '<button type="button" class="p-chip" style="text-align:center;" onclick="pickSurgItem(\'切開\',30)">切開</button>' +
           '<button type="button" class="p-chip" style="text-align:center;" onclick="pickSurgItem(\'掻爬\',30)">掻爬</button>' +
         '</div>';
+      var impTitle =
+        '<div style="font-size:11.5px; font-weight:900; color:#2b6cb0; margin:4px 0 4px 2px;">' +
+          'インプラント' +
+        '</div>';
       var restBtns = list.map(function(p) {
-        var minTag = (p.min && p.min !== 30) ? (" (" + p.min + ")") : "";
-        return '<button type="button" class="p-chip" style="text-align:center;" onclick="pickSurgItem(\'' + p.name + '\',' + p.min + ')">' +
-          p.name + minTag + '</button>';
+        return '<button type="button" class="p-chip" ' +
+          'style="min-width:0; text-align:center; padding:6px 3px; font-size:11.5px; white-space:normal; line-height:1.15;" ' +
+          'onclick="pickSurgItem(\'' + p.name + '\',' + p.min + ')">' +
+          p.name + '</button>';
       }).join("");
       document.getElementById("preset-area").innerHTML =
-        rowSub + rowBig + rowMid + '<div class="rct-2col-grid">' + restBtns + '</div>';
+        rowSub + rowBig + rowMid + impTitle +
+        '<div class="rct-2col-grid" style="min-width:0;">' + restBtns + '</div>';
     }
     function pickSurgItem(name, minVal) {
       if (partInputTarget !== "explain") {
-        var isImp1st = (name === "インプラント1次");
+        var isImp1st = (name === "1次Ope");
         syncImplant1stOptionUI(isImp1st);
         var impMins = new Array(60, 90, 120, 150);
         if (isImp1st) { if (impMins.indexOf(selectedDuration) === -1) setDuration(60); }
