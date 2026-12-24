@@ -389,13 +389,12 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:4px;">
       <div style="width:90px;"></div>
       <div style="font-size:11.5px; color:#5a7594; font-weight:bold;">
-        Ver.1.5.1　© 2026 Fukui Dental Clinic. All Rights Reserved.
+        Ver.1.6.0　© 2026 Fukui Dental Clinic. All Rights Reserved.
       </div>
       <button type="button" class="btn" style="padding:4px 9px; font-size:11.5px;"
         onclick="openClinicReauth()">🔑 再認証</button>
     </div>
   </div>
-
 
 
 
@@ -439,15 +438,19 @@
             <div class="readonly-box" id="rm-today-tx"
                  style="background:#ebf8ff; color:#1a365d; font-size:14.5px;"></div>
           </div>
-          <div class="sec-box amber-box" id="explain-sec-box" style="flex:1; display:flex; flex-direction:column;">
+          <div class="sec-box amber-box" id="explain-sec-box"
+               style="flex:1; display:flex; flex-direction:column;">
             <div class="sec-lbl" style="color:#b7791f;">
-              <span>💬 個別の説明内容（タップで部位入力先）</span>
+              <span>💬 個別の説明・処置内容</span>
+              <button type="button" id="explain-input-toggle-btn" class="btn"
+                      style="padding:3px 10px; font-size:12px; font-weight:900;
+                             background:#fffaf0; border:1.5px solid #dd6b20;
+                             color:#c05621;"
+                      onclick="toggleExplainInputMode()">入力OFF</button>
             </div>
             <textarea id="rm-explain"
                       style="flex:1; min-height:130px; border-color:#f6ad55;"
-                      onfocus="setPartInputTarget('explain')"
-                      onclick="setPartInputTarget('explain')"
-                      placeholder="実際に行った治療内容や説明事項を記入（ここをタップ中は右上の部位選択が反映されます）"></textarea>
+                      placeholder="「入力ON」にすると歯式と処置内容がここに入力されます（直接手入力も可）"></textarea>
           </div>
         </div>
         <div class="room-col">
@@ -510,6 +513,9 @@
               <button type="button" class="tab-btn" id="tab-wh" onclick="switchCat('wh', this)">W</button>
               <button type="button" class="tab-btn tab-dh-big" id="tab-dh" onclick="switchCat('dh', this)">DH</button>
               <button type="button" class="tab-btn" id="tab-short" onclick="switchCat('short', this)">短時間</button>
+              <button type="button" class="tab-btn" id="tab-dokoka"
+                      style="line-height:1.25; padding:6px 4px; white-space:normal;"
+                      onclick="pickDokokaNanika(this)">どこか<br>なにか</button>
               <button type="button" class="tab-btn" id="tab-dec" style="display:none; border-color:#fbb6ce;" onclick="switchCat('dec', this)">乳歯処置</button>
             </div>
             <div class="mid-col">
@@ -525,8 +531,7 @@
             <div class="dec-col part-target-active" id="next-tx-dec-col">
               <div class="sec-lbl" style="color:#b7791f; margin:0;"><span>▼ 決定内容・自由入力</span></div>
               <textarea id="rm-next-tx" rows="3" style="border-color:#f6ad55;"
-                        onfocus="setPartInputTarget('next')"
-                        onclick="setPartInputTarget('next')"
+                        onclick="if(partInputTarget==='explain')setPartInputTarget('next')"
                         placeholder="処置を選択または直接入力" oninput="onTxManualInput()"></textarea>
               <div class="sec-lbl" style="color:#2b6cb0; margin:2px 0 0;"><span>所要時間（分）</span></div>
               <div class="dur-custom-grid" id="dur-btn-row"></div>
@@ -542,7 +547,6 @@
             </div>
           </div>
         </div>
-
         <div class="room-col">
           <div class="sec-box blue-box" style="flex:1; overflow-y:auto;">
             <div class="sec-lbl"><span>📅 その他の予約一覧</span></div>
@@ -570,7 +574,6 @@
     </div>
   </div>
   <div class="auth-overlay" id="clinic-auth-modal"></div>
-
 
 
 
@@ -979,6 +982,13 @@
     var isImplant1stMode = false;
     var partInputTarget = "next";
     var lastAppliedExplainPrefix = "";
+    var explainHasSegmentTx = false;
+
+    function toggleExplainInputMode() {
+      var nextMode = (partInputTarget === "explain") ? "next" : "explain";
+      setPartInputTarget(nextMode);
+    }
+
     function setPartInputTarget(target) {
       var nextMode = (target === "explain") ? "explain" : "next";
       if (partInputTarget !== nextMode) {
@@ -986,17 +996,37 @@
         wholeArchLabel = "";
         lastAppliedPartPrefix = "";
         lastAppliedExplainPrefix = "";
+        explainHasSegmentTx = false;
+        proSel = { pre: "", item: "", act: "", opt: "" };
+        rctSel = { pre: "", item: "" };
         updatePartPreview();
+        if (typeof switchCat === "function") switchCat(currentCat, null);
       }
       partInputTarget = nextMode;
       var exBox = document.getElementById("explain-sec-box");
       var nxtBox = document.getElementById("next-tx-dec-col");
       var badge = document.getElementById("part-target-badge");
+      var togBtn = document.getElementById("explain-input-toggle-btn");
       if (exBox) exBox.classList.toggle("part-target-active", nextMode === "explain");
       if (nxtBox) nxtBox.classList.toggle("part-target-active", nextMode === "next");
+      if (togBtn) {
+        if (nextMode === "explain") {
+          togBtn.innerText = "入力ON";
+          togBtn.style.background = "#dd6b20";
+          togBtn.style.borderColor = "#9c4221";
+          togBtn.style.color = "#ffffff";
+          togBtn.style.boxShadow = "0 2px 6px rgba(221, 107, 32, 0.35)";
+        } else {
+          togBtn.innerText = "入力OFF";
+          togBtn.style.background = "#fffaf0";
+          togBtn.style.borderColor = "#dd6b20";
+          togBtn.style.color = "#c05621";
+          togBtn.style.boxShadow = "none";
+        }
+      }
       if (badge) {
         if (nextMode === "explain") {
-          badge.innerText = "反映先：個別説明欄";
+          badge.innerText = "反映先：個別説明・処置";
           badge.style.background = "#feebc8";
           badge.style.color = "#9c4221";
           badge.style.borderColor = "#dd6b20";
@@ -1008,7 +1038,6 @@
         }
       }
     }
-
     function initDentalGrid() {
       var up = isDeciduousMode
         ? new Array("URE", "URD", "URC", "URB", "URA", "ULA", "ULB", "ULC", "ULD", "ULE")
@@ -1044,7 +1073,21 @@
     }
 
     function maybeRollToNextPartSegment() {
-      if (partInputTarget === "explain") return;
+      if (partInputTarget === "explain") {
+        if (!explainHasSegmentTx) return;
+        var exEl = document.getElementById("rm-explain");
+        if (exEl && exEl.value.trim()) {
+          exEl.value = exEl.value.trim() + "\n";
+        }
+        lastAppliedExplainPrefix = "";
+        explainHasSegmentTx = false;
+        selectedTeeth = new Array();
+        wholeArchLabel = "";
+        proSel = { pre: "", item: "", act: "", opt: "" };
+        rctSel = { pre: "", item: "" };
+        if (typeof switchCat === "function") switchCat(currentCat, null);
+        return;
+      }
       if (!currentSegmentHasTx) return;
       var el = document.getElementById("rm-next-tx"), curAll = el.value.trim();
       if (!curAll) { currentSegmentHasTx = false; return; }
@@ -1147,7 +1190,6 @@
 
 
 
-
     // ここから c-10
     // ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
     function setNextRole(role) {
@@ -1181,11 +1223,20 @@
       setDuration(selectedDuration);
     }
     function appendSubToTx(tagTxt) {
+      if (partInputTarget === "explain") {
+        var exEl = document.getElementById("rm-explain");
+        var exCur = exEl ? exEl.value.trim() : "";
+        if (!exCur) setNextTx(tagTxt);
+        else if (exCur.indexOf(tagTxt) === -1) {
+          exEl.value = exCur + " " + tagTxt;
+          explainHasSegmentTx = true;
+        }
+        return;
+      }
       var el = document.getElementById("rm-next-tx"), cur = el.value.trim();
       if (!cur) setNextTx(tagTxt);
       else if (cur.indexOf(tagTxt) === -1) el.value = cur + " " + tagTxt;
     }
-
     function renderProMatrix() {
       function b(col, val, lbl, extraCls) {
         var cur = Reflect.get(proSel, col) || "";
@@ -1236,10 +1287,12 @@
         Reflect.set(proSel, col, (curV === val && val !== "") ? "" : val);
       }
       var p = new Array(proSel.pre, proSel.item, proSel.act, proSel.opt).filter(Boolean);
-      syncImplant1stOptionUI(false);
+      if (partInputTarget !== "explain") {
+        syncImplant1stOptionUI(false);
+        if (txStep === 1) setDuration(30);
+        setNextRole("DR");
+      }
       setNextTx(p.join(" "));
-      if (txStep === 1) setDuration(30);
-      setNextRole("DR");
       renderProMatrix();
     }
     function renderRctMatrix() {
@@ -1276,18 +1329,22 @@
     function pickRctPre(val) {
       rctSel.pre = (rctSel.pre === val && val !== "") ? "" : val;
       var p = new Array(rctSel.pre, rctSel.item).filter(Boolean);
-      syncImplant1stOptionUI(false);
+      if (partInputTarget !== "explain") {
+        syncImplant1stOptionUI(false);
+        setNextRole("DR");
+      }
       setNextTx(p.join(" "));
-      setNextRole("DR");
       renderRctMatrix();
     }
     function pickRctItem(val, minVal) {
       rctSel.item = val;
       var p = new Array(rctSel.pre, rctSel.item).filter(Boolean);
-      syncImplant1stOptionUI(false);
+      if (partInputTarget !== "explain") {
+        syncImplant1stOptionUI(false);
+        if (txStep === 1 && minVal) setDuration(minVal);
+        setNextRole("DR");
+      }
       setNextTx(p.join(" "));
-      if (txStep === 1 && minVal) setDuration(minVal);
-      setNextRole("DR");
       renderRctMatrix();
     }
     function renderSurgMatrix() {
@@ -1308,15 +1365,41 @@
       document.getElementById("preset-area").innerHTML = topGrid + '<div class="v-stack">' + restBtns + '</div>';
     }
     function pickSurgItem(name, minVal) {
+      if (partInputTarget !== "explain") {
+        var isImp1st = (name === "インプラント1次");
+        syncImplant1stOptionUI(isImp1st);
+        var impMins = new Array(60, 90, 120, 150);
+        if (isImp1st) { if (impMins.indexOf(selectedDuration) === -1) setDuration(60); }
+        else if (txStep === 1 && minVal) setDuration(minVal);
+        setNextRole("DR");
+      }
       setNextTx(name);
-      var isImp1st = (name === "インプラント1次");
-      syncImplant1stOptionUI(isImp1st);
-      var impMins = new Array(60, 90, 120, 150);
-      if (isImp1st) { if (impMins.indexOf(selectedDuration) === -1) setDuration(60); }
-      else if (txStep === 1 && minVal) setDuration(minVal);
-      setNextRole("DR");
+    }
+    function pickDokokaNanika(btnEl) {
+      currentCat = "dokoka";
+      if (btnEl) {
+        document.querySelectorAll(".tab-btn").forEach(function(b) {
+          b.classList.remove("active");
+        });
+        btnEl.classList.add("active");
+      }
+      document.getElementById("preset-area").innerHTML =
+        '<div style="padding:14px 8px; text-align:center; font-size:12.5px; ' +
+        'font-weight:900; color:#2b6cb0; background:#ebf8ff; ' +
+        'border:1.5px solid #90cdf4; border-radius:8px;">' +
+        '「どこかなにか」を入力しました（このボタンのみで処置内容完結）</div>';
+      if (partInputTarget !== "explain") {
+        syncImplant1stOptionUI(false);
+        if (txStep === 1) setDuration(30);
+        setNextRole("DR");
+      }
+      setNextTx("どこかなにか");
     }
     function switchCat(cat, btnEl) {
+      if (cat === "dokoka") {
+        pickDokokaNanika(btnEl || document.getElementById("tab-dokoka"));
+        return;
+      }
       currentCat = cat;
       if (btnEl) {
         document.querySelectorAll(".tab-btn").forEach(function(b) {
@@ -1360,20 +1443,35 @@
             'onclick="appendSubToTx(\'+対合imp\')">＋ 対合imp</button>';
         } else { optBox.style.display = "none"; optBox.innerHTML = ""; }
       }
-      var el = document.getElementById("rm-next-tx");
       if (p.sub) {
-        el.value = el.value.trim() ? (el.value.trim() + " " + p.name) : p.name;
+        appendSubToTx(p.name);
         return;
       }
-      syncImplant1stOptionUI(false);
+      if (partInputTarget !== "explain") {
+        syncImplant1stOptionUI(false);
+        if (txStep === 1 && p.min) setDuration(p.min);
+        setNextRole(p.dh ? "DH" : "DR");
+      }
       setNextTx(p.name);
-      if (txStep === 1 && p.min) setDuration(p.min);
-      setNextRole(p.dh ? "DH" : "DR");
     }
     function setNextTx(txt) {
-      setPartInputTarget("next");
-      var el = document.getElementById("rm-next-tx"), part = formatTeethLabel();
+      var part = formatTeethLabel();
       var full = (part && txt && txt.indexOf(part) !== 0) ? (part + " " + txt) : txt;
+      if (partInputTarget === "explain") {
+        var exEl = document.getElementById("rm-explain");
+        if (!exEl) return;
+        var lines = exEl.value ? exEl.value.split("\n") : new Array();
+        if (lines.length === 0) {
+          exEl.value = full;
+        } else {
+          lines.splice(lines.length - 1, 1, full);
+          exEl.value = lines.join("\n");
+        }
+        lastAppliedExplainPrefix = part;
+        explainHasSegmentTx = Boolean(txt && txt.trim());
+        return;
+      }
+      var el = document.getElementById("rm-next-tx");
       el.value = (txStep === 2 && firstTxLine) ? (firstTxLine + "\n" + full) : full;
       lastAppliedPartPrefix = part;
       currentSegmentHasTx = Boolean(txt && txt.trim());
@@ -1414,7 +1512,6 @@
 
 
 
-
     
     // ここから c-11
     // ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
@@ -1424,7 +1521,7 @@
       if (!a) return;
       activeAppt = a; txStep = 1; firstTxLine = "";
       lastAppliedPartPrefix = ""; lastAppliedExplainPrefix = "";
-      currentSegmentHasTx = false;
+      currentSegmentHasTx = false; explainHasSegmentTx = false;
       proSel = { pre: "", item: "", act: "", opt: "" };
       rctSel = { pre: "", item: "" };
       isImplantMode = false; isDeciduousMode = false;
@@ -1511,8 +1608,8 @@
     async function saveExplainOnly() {
       if (!activeAppt) return;
       var exTxt = document.getElementById("rm-explain").value.trim()
-        .replace(/\n+/g, " ");
-      if (!exTxt) return alert("個別の説明内容が入力されていません");
+        .replace(/\n+/g, " / ");
+      if (!exTxt) return alert("個別の説明・処置内容が入力されていません");
       var baseNote = String(activeAppt.note || "")
         .replace(/【診療記録】[^\n]+\n?/g, "").trim();
       var nextNote = baseNote
@@ -1522,7 +1619,7 @@
         method: "PATCH", body: JSON.stringify({ note: nextNote })
       });
       if (!res.ok) return alert("保存エラー: " + await res.text());
-      alert("本日の説明内容を記録しました！");
+      alert("本日の説明・処置内容を記録しました！");
       closeRoomModal(); loadAll(false);
     }
     async function sendNextOrderToReception() {
@@ -1531,7 +1628,7 @@
         .replace(/\n+/g, " / ");
       if (!nextTx) return alert("次回の処置内容を入力または選択してください");
       var exTxt = document.getElementById("rm-explain").value.trim()
-        .replace(/\n+/g, " ");
+        .replace(/\n+/g, " / ");
       var nextRole = document.getElementById("rm-next-role").value;
       var orderTag = "【次回指示:" + nextRole + "/" + selectedDuration + "分】" +
         nextTx + (exTxt ? ("（説明:" + exTxt + "）") : "");
@@ -1689,3 +1786,4 @@
   </script>
 </body>
 </html>
+
