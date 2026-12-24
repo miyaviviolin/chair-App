@@ -389,12 +389,13 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:4px;">
       <div style="width:90px;"></div>
       <div style="font-size:11.5px; color:#5a7594; font-weight:bold;">
-        Ver.1.6.0　© 2026 Fukui Dental Clinic. All Rights Reserved.
+        Ver.1.8.0　© 2026 Fukui Dental Clinic. All Rights Reserved.
       </div>
       <button type="button" class="btn" style="padding:4px 9px; font-size:11.5px;"
         onclick="openClinicReauth()">🔑 再認証</button>
     </div>
   </div>
+
 
 
 
@@ -955,28 +956,39 @@
       ),
       surg: new Array(
         { name: "インプラント1次", min: 60 }, { name: "インプラント2次", min: 30 },
-        { name: "トレー用印象", min: 30 }, { name: "上部構造印象", min: 30 }, { name: "上部構造set", min: 30 },
-        { name: "10N確認", min: 30 }, { name: "オーバーホール", min: 30 }, { name: "X-p(D)", min: 15 }
+        { name: "トレー用印象", min: 30 }, { name: "上部構造印象", min: 30 },
+        { name: "上部構造set", min: 30 }, { name: "10N確認", min: 30 },
+        { name: "オーバーホール", min: 30 }, { name: "X-p(D)", min: 15 },
+        { name: "インプラント相談", min: 30 }, { name: "シムプラント説明", min: 30 }
       ),
       de: new Array(
-        { name: "個人トレー用imp", min: 30 }, { name: "PD-Cimp", min: 30, needTaigo: true }, { name: "FD-Cimp", min: 30, needTaigo: true },
-        { name: "BT", min: 30, needTaigo: true }, { name: "TF", min: 30 }, { name: "完成", min: 30 },
-        { name: "Adj", min: 30 }, { name: "pick up", min: 10 }, { name: "De返却", min: 10 }
+        { name: "個人トレー用imp", min: 30 },
+        { name: "PD-Cimp", min: 30, needTaigo: true },
+        { name: "FD-Cimp", min: 30, needTaigo: true },
+        { name: "BT", min: 30, needTaigo: true },
+        { name: "TF", min: 30 }, { name: "完成", min: 30 },
+        { name: "Adj", min: 30 }, { name: "pick up", min: 10 },
+        { name: "De返却", min: 10 }
       ),
       tmj: new Array(
-        { name: "顎いたい", min: 30 }, { name: "副子トラブル", min: 15 }, { name: "顎ようす", min: 15 },
-        { name: "副子imp", min: 30 }, { name: "副子set", min: 15 }
+        { name: "顎いたい", min: 30 }, { name: "副子トラブル", min: 15 },
+        { name: "顎ようす", min: 15 }, { name: "副子imp", min: 30 },
+        { name: "副子set", min: 15 }
       ),
       wh: new Array(
-        { name: "Wトレー用imp", min: 30 }, { name: "W開始", min: 30 }, { name: "W確認", min: 30 }
+        { name: "Wトレー用imp", min: 30 }, { name: "W開始", min: 30 },
+        { name: "W確認", min: 30 }
       ),
       short: new Array(
-        { name: "Hys処", min: 10 }, { name: "Sp", min: 10 }, { name: "抜糸", min: 10 },
-        { name: "RCT②", min: 10 }, { name: "ようす", min: 10 }, { name: "カクニン", min: 10 }
+        { name: "Hys処", min: 10 }, { name: "Sp", min: 10 },
+        { name: "抜糸", min: 10 }, { name: "RCT②", min: 10 },
+        { name: "ようす", min: 10 }, { name: "カクニン", min: 10 }
       ),
       dec: new Array(
-        { name: "生切", min: 30 }, { name: "RCT②", min: 10 }, { name: "根充", min: 30 },
-        { name: "CR", min: 30 }, { name: "インレーimp", min: 30 }, { name: "インレーset", min: 30 }, { name: "抜いてほしい", min: 30 }
+        { name: "生切", min: 30 }, { name: "RCT②", min: 10 },
+        { name: "根充", min: 30 }, { name: "CR", min: 30 },
+        { name: "インレーimp", min: 30 }, { name: "インレーset", min: 30 },
+        { name: "抜いてほしい", min: 30 }
       )
     };
     var isImplant1stMode = false;
@@ -1041,10 +1053,12 @@
     function initDentalGrid() {
       var up = isDeciduousMode
         ? new Array("URE", "URD", "URC", "URB", "URA", "ULA", "ULB", "ULC", "ULD", "ULE")
-        : new Array("UR8", "UR7", "UR6", "UR5", "UR4", "UR3", "UR2", "UR1", "UL1", "UL2", "UL3", "UL4", "UL5", "UL6", "UL7", "UL8");
+        : new Array("UR8", "UR7", "UR6", "UR5", "UR4", "UR3", "UR2", "UR1",
+                    "UL1", "UL2", "UL3", "UL4", "UL5", "UL6", "UL7", "UL8");
       var lo = isDeciduousMode
         ? new Array("LRE", "LRD", "LRC", "LRB", "LRA", "LLA", "LLB", "LLC", "LLD", "LLE")
-        : new Array("LR8", "LR7", "LR6", "LR5", "LR4", "LR3", "LR2", "LR1", "LL1", "LL2", "LL3", "LL4", "LL5", "LL6", "LL7", "LL8");
+        : new Array("LR8", "LR7", "LR6", "LR5", "LR4", "LR3", "LR2", "LR1",
+                    "LL1", "LL2", "LL3", "LL4", "LL5", "LL6", "LL7", "LL8");
       var mid = isDeciduousMode ? 4 : 7;
       function mk(arr, id) {
         var b = document.getElementById(id);
@@ -1062,13 +1076,20 @@
     function setToothChartMode(m) {
       isDeciduousMode = (m === "dec");
       isImplantMode = (m === "imp");
-      document.getElementById("perm-mode-btn").style.background = (!isDeciduousMode && !isImplantMode) ? "#3182ce" : "#ebf8ff";
-      document.getElementById("perm-mode-btn").style.color = (!isDeciduousMode && !isImplantMode) ? "#fff" : "#1a365d";
-      document.getElementById("dec-mode-btn").style.background = isDeciduousMode ? "#d53f8c" : "#ebf8ff";
-      document.getElementById("dec-mode-btn").style.color = isDeciduousMode ? "#fff" : "#1a365d";
-      document.getElementById("imp-mode-btn").style.background = isImplantMode ? "#2b6cb0" : "#ebf8ff";
-      document.getElementById("imp-mode-btn").style.color = isImplantMode ? "#fff" : "#1a365d";
-      document.getElementById("tab-dec").style.display = isDeciduousMode ? "inline-block" : "none";
+      document.getElementById("perm-mode-btn").style.background =
+        (!isDeciduousMode && !isImplantMode) ? "#3182ce" : "#ebf8ff";
+      document.getElementById("perm-mode-btn").style.color =
+        (!isDeciduousMode && !isImplantMode) ? "#fff" : "#1a365d";
+      document.getElementById("dec-mode-btn").style.background =
+        isDeciduousMode ? "#d53f8c" : "#ebf8ff";
+      document.getElementById("dec-mode-btn").style.color =
+        isDeciduousMode ? "#fff" : "#1a365d";
+      document.getElementById("imp-mode-btn").style.background =
+        isImplantMode ? "#2b6cb0" : "#ebf8ff";
+      document.getElementById("imp-mode-btn").style.color =
+        isImplantMode ? "#fff" : "#1a365d";
+      document.getElementById("tab-dec").style.display =
+        isDeciduousMode ? "inline-block" : "none";
       initDentalGrid();
     }
 
@@ -1095,7 +1116,8 @@
       selectedTeeth = new Array(); wholeArchLabel = "";
       proSel = { pre: "", item: "", act: "", opt: "" };
       rctSel = { pre: "", item: "" };
-      document.getElementById("tx-step-lbl").innerText = "② " + (curAll.split("\n").length + 1) + "つ目を選択";
+      document.getElementById("tx-step-lbl").innerText =
+        "② " + (curAll.split("\n").length + 1) + "つ目を選択";
       document.getElementById("add-second-tx-btn").style.display = "none";
       switchCat(currentCat, null);
     }
@@ -1128,13 +1150,19 @@
       var newPart = formatTeethLabel(), el = document.getElementById("rm-next-tx"), cur = el.value;
       if (txStep === 2 && firstTxLine) {
         var pre = firstTxLine + "\n", l2 = (cur.indexOf(pre) === 0) ? cur.slice(pre.length) : "";
-        if (lastAppliedPartPrefix && l2.indexOf(lastAppliedPartPrefix + " ") === 0) l2 = l2.slice(lastAppliedPartPrefix.length + 1);
-        else if (lastAppliedPartPrefix && l2 === lastAppliedPartPrefix) l2 = "";
+        if (lastAppliedPartPrefix && l2.indexOf(lastAppliedPartPrefix + " ") === 0) {
+          l2 = l2.slice(lastAppliedPartPrefix.length + 1);
+        } else if (lastAppliedPartPrefix && l2 === lastAppliedPartPrefix) {
+          l2 = "";
+        }
         var nxt2 = newPart ? (l2 ? (newPart + " " + l2) : newPart) : l2;
         el.value = nxt2 ? (firstTxLine + "\n" + nxt2) : firstTxLine;
       } else {
-        if (lastAppliedPartPrefix && cur.indexOf(lastAppliedPartPrefix + " ") === 0) cur = cur.slice(lastAppliedPartPrefix.length + 1);
-        else if (lastAppliedPartPrefix && cur === lastAppliedPartPrefix) cur = "";
+        if (lastAppliedPartPrefix && cur.indexOf(lastAppliedPartPrefix + " ") === 0) {
+          cur = cur.slice(lastAppliedPartPrefix.length + 1);
+        } else if (lastAppliedPartPrefix && cur === lastAppliedPartPrefix) {
+          cur = "";
+        }
         el.value = newPart ? (cur ? (newPart + " " + cur) : newPart) : cur;
       }
       lastAppliedPartPrefix = newPart;
@@ -1157,20 +1185,25 @@
     function formatTeethLabel() {
       if (wholeArchLabel) return wholeArchLabel;
       if (!selectedTeeth.length) return "";
-      var ord = { E: 5, D: 4, C: 3, B: 2, A: 1, "8": 8, "7": 7, "6": 6, "5": 5, "4": 4, "3": 3, "2": 2, "1": 1 };
+      var ord = { E: 5, D: 4, C: 3, B: 2, A: 1,
+                  "8": 8, "7": 7, "6": 6, "5": 5, "4": 4, "3": 3, "2": 2, "1": 1 };
       var g = { UR: new Array(), UL: new Array(), LR: new Array(), LL: new Array() };
       selectedTeeth.forEach(function(c) { Reflect.get(g, c.slice(0, 2)).push(c.slice(2)); });
       g.UR.sort(function(a, b) { return (Reflect.get(ord, b) || 0) - (Reflect.get(ord, a) || 0); });
       g.UL.sort(function(a, b) { return (Reflect.get(ord, a) || 0) - (Reflect.get(ord, b) || 0); });
       g.LR.sort(function(a, b) { return (Reflect.get(ord, b) || 0) - (Reflect.get(ord, a) || 0); });
       g.LL.sort(function(a, b) { return (Reflect.get(ord, a) || 0) - (Reflect.get(ord, b) || 0); });
-      function fmt(a, p) { return isImplantMode ? a.map(function(n) { return p + n; }).join("・") : a.join(""); }
+      function fmt(a, p) {
+        return isImplantMode ? a.map(function(n) { return p + n; }).join("・") : a.join("");
+      }
       var ur = fmt(g.UR, "R"), ul = fmt(g.UL, "L"), lr = fmt(g.LR, "R"), ll = fmt(g.LL, "L");
       if (ur && lr && !ul && !ll) return ur + "/" + lr + "┫";
       if (ul && ll && !ur && !lr) return "┣" + ul + "/" + ll;
       var out = new Array();
-      if (ur && ul) out.push(ur + "┻" + ul); else { if (ur) out.push(ur + "┘"); if (ul) out.push("└" + ul); }
-      if (lr && ll) out.push(lr + "┳" + ll); else { if (lr) out.push(lr + "┐"); if (ll) out.push("┌" + ll); }
+      if (ur && ul) out.push(ur + "┻" + ul);
+      else { if (ur) out.push(ur + "┘"); if (ul) out.push("└" + ul); }
+      if (lr && ll) out.push(lr + "┳" + ll);
+      else { if (lr) out.push(lr + "┐"); if (ll) out.push("┌" + ll); }
       return out.join(" , ");
     }
     function updatePartPreview() {
@@ -1185,7 +1218,6 @@
       });
       document.getElementById("part-preview").innerText = formatTeethLabel() || "なし";
     }
-
 
 
 
@@ -1214,7 +1246,8 @@
       } else {
         row.className = "dur-custom-grid";
         row.innerHTML =
-          '<button type="button" class="dur-btn dur-30-tall" data-min="30" onclick="setDuration(30)">30</button>' +
+          '<button type="button" class="dur-btn dur-30-tall" data-min="30" ' +
+          'onclick="setDuration(30)">30</button>' +
           '<button type="button" class="dur-btn" data-min="10" onclick="setDuration(10)">10</button>' +
           '<button type="button" class="dur-btn" data-min="15" onclick="setDuration(15)">15</button>' +
           '<button type="button" class="dur-btn" data-min="45" onclick="setDuration(45)">45</button>' +
@@ -1351,18 +1384,24 @@
       var list = Reflect.get(PRESETS, "surg") || new Array();
       var topGrid =
         '<div class="surg-top-grid">' +
-          '<button type="button" class="p-chip sub" style="text-align:center;" onclick="appendSubToTx(\'+切開\')">+切開</button>' +
+          '<button type="button" class="p-chip sub" style="text-align:center;" ' +
+          'onclick="appendSubToTx(\'+切開\')">+切開</button>' +
           '<button type="button" class="p-chip surg-ext-tall" onclick="pickSurgItem(\'Ext\',30)">Ext</button>' +
-          '<button type="button" class="p-chip sub" style="text-align:center;" onclick="appendSubToTx(\'+剥離\')">+剥離</button>' +
-          '<button type="button" class="p-chip sub" style="text-align:center;" onclick="appendSubToTx(\'+全部\')">+全部</button>' +
-          '<button type="button" class="p-chip" style="text-align:center;" onclick="pickSurgItem(\'残根Ext\',30)">残根Ext</button>' +
+          '<button type="button" class="p-chip sub" style="text-align:center;" ' +
+          'onclick="appendSubToTx(\'+剥離\')">+剥離</button>' +
+          '<button type="button" class="p-chip sub" style="text-align:center;" ' +
+          'onclick="appendSubToTx(\'+全部\')">+全部</button>' +
+          '<button type="button" class="p-chip" style="text-align:center;" ' +
+          'onclick="pickSurgItem(\'残根Ext\',30)">残根Ext</button>' +
         '</div>';
       var restBtns = list.map(function(p) {
         var minTag = (p.min && p.min !== 30) ? (" (" + p.min + ")") : "";
-        return '<button type="button" class="p-chip" onclick="pickSurgItem(\'' + p.name + '\',' + p.min + ')">' +
+        return '<button type="button" class="p-chip" style="text-align:center;" ' +
+          'onclick="pickSurgItem(\'' + p.name + '\',' + p.min + ')">' +
           p.name + minTag + '</button>';
       }).join("");
-      document.getElementById("preset-area").innerHTML = topGrid + '<div class="v-stack">' + restBtns + '</div>';
+      document.getElementById("preset-area").innerHTML =
+        topGrid + '<div class="rct-2col-grid">' + restBtns + '</div>';
     }
     function pickSurgItem(name, minVal) {
       if (partInputTarget !== "explain") {
@@ -1509,6 +1548,7 @@
       ex.value = ex.value.trim() ? (ex.value.trim() + "\n" + plan) : plan;
       setPartInputTarget("explain");
     }
+
 
 
 
