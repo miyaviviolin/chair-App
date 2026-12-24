@@ -239,28 +239,44 @@
       background: #f8fafc; border: 1px solid #bee3f8; border-radius: 9px;
       padding: 7px; display: flex; flex-direction: column; overflow-y: auto;
     }
+    .mid-bottom-bar {
+      display: flex; justify-content: flex-end; margin-top: auto; padding-top: 8px;
+    }
+    .btn-add-tx-2line {
+      line-height: 1.2; padding: 6px 12px; font-size: 12px;
+      font-weight: 900; text-align: center; white-space: normal;
+    }
     .dec-col {
       background: #fffbeb; border: 1.5px solid #fbd38d; border-radius: 9px;
       padding: 7px; display: flex; flex-direction: column; gap: 6px;
       transition: box-shadow 0.15s, border-color 0.15s;
     }
     .dec-col.part-target-active { border: 2.5px solid #2b6cb0; box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.22); }
-    .v-stack { display: flex; flex-direction: column; gap: 5px; }
+    .v-stack { display: flex; flex-direction: column; gap: 6px; }
     .dh-2col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
     .dh-2col-grid .p-chip { text-align: center; padding: 7px 4px; }
     .p-chip {
-      width: 100%; text-align: left; padding: 6px 9px; font-size: 12px;
+      width: 100%; text-align: left; padding: 6px 8px; font-size: 12px;
       font-weight: bold; border-radius: 7px; border: 1px solid #bee3f8;
       background: #ebf8ff; color: #2b6cb0; cursor: pointer; white-space: nowrap;
     }
     .p-chip.dh { border-color: #b2f5ea; background: #e6fffa; color: #285e61; }
     .p-chip.sub { border-color: #fbd38d; background: #fffaf0; color: #c05621; font-size: 11.5px; }
     .p-chip.active-chip { background: #2b6cb0 !important; color: #fff !important; border-color: #1a365d !important; }
+    .sq-tall-btn {
+      min-height: 48px; display: flex; align-items: center; justify-content: center;
+      text-align: center !important; line-height: 1.2; white-space: normal !important;
+      padding: 6px 3px !important;
+    }
+    .rct-4col-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
     .rct-2col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-    .rct-rcf-row { display: flex; justify-content: center; }
+    .rct-rcf-row { display: flex; justify-content: center; margin: 2px 0; }
     .rct-rcf-btn { width: 78% !important; text-align: center !important; }
-    .surg-top-grid { display: grid; grid-template-columns: 1.1fr 1.2fr; grid-template-rows: 1fr 1fr 1fr; gap: 5px; margin-bottom: 6px; }
-    .surg-ext-tall { grid-column: 2; grid-row: 1 / 3; display: flex; align-items: center; justify-content: center; font-size: 16px !important; font-weight: 900 !important; text-align: center !important; }
+    .surg-3col-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 5px; }
+    .de-4col-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; align-items: center; }
+    .de-col-stack { display: flex; flex-direction: column; gap: 5px; }
+    .tmj-3col-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
+    .tmj-2col-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 6px; }
     .pro-v-group {
       background: #fff; border: 1px solid #cbd5e0; border-radius: 7px;
       padding: 5px; display: flex; flex-direction: column; gap: 4px;
@@ -271,8 +287,8 @@
       display: grid; grid-template-columns: 1fr 1fr 1fr;
       grid-template-rows: auto auto auto; gap: 4px;
     }
-    .pro-core-tall {
-      grid-column: 3; grid-row: 1 / 3;
+    .pro-maeso-tall {
+      grid-column: 3; grid-row: 2 / 4;
       display: flex; align-items: center; justify-content: center;
       line-height: 1.25; white-space: normal !important;
     }
@@ -304,14 +320,23 @@
       background: #ebf8ff; border-color: #2b6cb0; color: #1a365d;
       box-shadow: inset 0 0 0 1px #2b6cb0;
     }
+    .role-radio-btn.dh-role-btn {
+      background: #f0fff4; border-color: #81e6d9; color: #1d4044;
+    }
+    .role-radio-btn.dh-role-btn.active {
+      background: #b2f5ea; border-color: #2c7a7b; color: #1d4044;
+      box-shadow: inset 0 0 0 1.5px #2c7a7b;
+    }
     .role-radio-dot {
       width: 14px; height: 14px; border-radius: 50%;
       border: 2px solid #2b6cb0; display: inline-flex;
       align-items: center; justify-content: center; flex-shrink: 0;
     }
+    .dh-role-btn .role-radio-dot { border-color: #2c7a7b; }
     .role-radio-btn.active .role-radio-dot::after {
       content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2b6cb0;
     }
+    .dh-role-btn.active .role-radio-dot::after { background: #2c7a7b; }
     .other-appt-item {
       background: #ebf8ff; border: 1px solid #90cdf4; border-radius: 8px;
       padding: 6px 9px; margin-bottom: 5px; display: flex;
@@ -389,7 +414,7 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:4px;">
       <div style="width:90px;"></div>
       <div style="font-size:11.5px; color:#5a7594; font-weight:bold;">
-        Ver.1.8.0　© 2026 Fukui Dental Clinic. All Rights Reserved.
+        Ver.1.9.0　© 2026 Fukui Dental Clinic. All Rights Reserved.
       </div>
       <button type="button" class="btn" style="padding:4px 9px; font-size:11.5px;"
         onclick="openClinicReauth()">🔑 再認証</button>
@@ -522,11 +547,13 @@
             <div class="mid-col">
               <div class="sec-lbl" style="margin-bottom:5px;">
                 <span id="tx-step-lbl">▼ 中項目</span>
-                <button type="button" class="btn btn-orange" id="add-second-tx-btn"
-                        style="display:none; padding:2px 7px; font-size:10.5px;"
-                        onclick="startSecondTreatment()">＋ 治療追加</button>
               </div>
               <div id="preset-area" style="flex:1;"></div>
+              <div class="mid-bottom-bar">
+                <button type="button" class="btn btn-orange btn-add-tx-2line" id="add-second-tx-btn"
+                        style="display:none;"
+                        onclick="startSecondTreatment()">治療<br>追加</button>
+              </div>
             </div>
 
             <div class="dec-col part-target-active" id="next-tx-dec-col">
@@ -541,7 +568,7 @@
                 <div class="role-radio-btn active" id="role-btn-dr" onclick="setNextRole('DR')">
                   <span class="role-radio-dot"></span><span>次回：Dr枠</span>
                 </div>
-                <div class="role-radio-btn" id="role-btn-dh" onclick="setNextRole('DH')">
+                <div class="role-radio-btn dh-role-btn" id="role-btn-dh" onclick="setNextRole('DH')">
                   <span class="role-radio-dot"></span><span>次回：DH枠</span>
                 </div>
               </div>
@@ -575,6 +602,7 @@
     </div>
   </div>
   <div class="auth-overlay" id="clinic-auth-modal"></div>
+
 
 
 
@@ -966,14 +994,15 @@
         { name: "PD-Cimp", min: 30, needTaigo: true },
         { name: "FD-Cimp", min: 30, needTaigo: true },
         { name: "BT", min: 30, needTaigo: true },
-        { name: "TF", min: 30 }, { name: "完成", min: 30 },
-        { name: "Adj", min: 30 }, { name: "pick up", min: 10 },
-        { name: "De返却", min: 10 }
+        { name: "TF", min: 30 }, { name: "TF(TOP)", min: 30 },
+        { name: "完成", min: 30 }, { name: "Adj", min: 30 },
+        { name: "pick up imp", min: 10 }, { name: "De返却", min: 10 }
       ),
       tmj: new Array(
-        { name: "顎いたい", min: 30 }, { name: "副子トラブル", min: 15 },
         { name: "顎ようす", min: 15 }, { name: "副子imp", min: 30 },
-        { name: "副子set", min: 15 }
+        { name: "副子set", min: 15 }, { name: "顎いたい", min: 30 },
+        { name: "副子トラブル", min: 15 },
+        { name: "マニピュレーション", min: 30 }, { name: "開口訓練", min: 30 }
       ),
       wh: new Array(
         { name: "Wトレー用imp", min: 30 }, { name: "W開始", min: 30 },
@@ -1292,15 +1321,21 @@
             '</div></div>' +
           '<div class="pro-v-group"><div class="pro-v-lbl">② 補綴物（ファイバーコア・Tec併用可）</div>' +
             '<div class="pro-item-grid">' +
-              b("item", "CAD In", "CAD In") + b("item", "CAD 冠", "CAD 冠") +
-              b("item", "ファイバーコア", "ファイバー<br>コア", "pro-core-tall") +
+              b("item", "CAD In", "CAD In", "sq-tall-btn") +
+              b("item", "CAD 冠", "CAD 冠", "sq-tall-btn") +
+              b("item", "ファイバーコア", "ファイバー<br>コア", "sq-tall-btn") +
               b("item", "In", "In") + b("item", "冠", "冠") +
-              b("item", "Tec", "Tec") + b("item", "Br", "Br") + b("item", "前ソ", "前ソ") +
+              b("item", "前ソ", "前ソ", "pro-maeso-tall") +
+              b("item", "Tec", "Tec") + b("item", "Br", "Br") +
             '</div></div>' +
           '<div class="pro-v-group"><div class="pro-v-lbl">③ ステップ</div>' +
-            '<div class="pro-btn-row">' + b("act", "imp", "imp") + b("act", "Set", "Set") + '</div></div>' +
+            '<div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">' +
+              b("act", "imp", "imp") + b("act", "Set", "Set") +
+            '</div></div>' +
           '<div class="pro-v-group"><div class="pro-v-lbl">④ 備考</div>' +
-            '<div class="pro-btn-row">' + b("opt", "生活歯", "生活歯") + b("opt", "", "―") + '</div></div>' +
+            '<div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">' +
+              b("opt", "生活歯", "生活歯") + b("opt", "", "―") +
+            '</div></div>' +
         '</div>';
     }
     function pickPro(col, val) {
@@ -1351,11 +1386,15 @@
             '<div class="pro-btn-row">' + pb("除去", "除去") + pb("シンマして", "シンマして") + pb("", "―") + '</div>' +
           '</div>' +
           '<div class="pro-v-group"><div class="pro-v-lbl">② 処置メニュー</div>' +
-            '<div class="rct-2col-grid">' + ib("抜髄", 30) + ib("感根処", 30) + '</div>' +
-            '<div class="rct-2col-grid">' + ib("RCT", 30) + ib("RCT②", 10) + '</div>' +
-            '<div class="rct-rcf-row">' + ib("できればRCF", 30, "rct-rcf-btn") + '</div>' +
-            '<div class="rct-2col-grid">' + ib("CR", 30) + ib("C処", 30) + '</div>' +
-            '<div class="rct-2col-grid">' + ib("ムシバ", 30) + ib("治療", 30) + '</div>' +
+            '<div class="rct-4col-grid" style="margin-bottom:5px;">' +
+              ib("抜髄", 30, "sq-tall-btn") + ib("感根処", 30, "sq-tall-btn") +
+              ib("RCT②", 10, "sq-tall-btn") + ib("RCT", 30, "sq-tall-btn") +
+            '</div>' +
+            '<div class="rct-rcf-row" style="margin-bottom:10px;">' + ib("できればRCF", 30, "rct-rcf-btn") + '</div>' +
+            '<div class="rct-4col-grid">' +
+              ib("CR", 30, "sq-tall-btn") + ib("C処", 30, "sq-tall-btn") +
+              ib("ムシバ", 30, "sq-tall-btn") + ib("治療", 30, "sq-tall-btn") +
+            '</div>' +
           '</div>' +
         '</div>';
     }
@@ -1382,26 +1421,31 @@
     }
     function renderSurgMatrix() {
       var list = Reflect.get(PRESETS, "surg") || new Array();
-      var topGrid =
-        '<div class="surg-top-grid">' +
-          '<button type="button" class="p-chip sub" style="text-align:center;" ' +
-          'onclick="appendSubToTx(\'+切開\')">+切開</button>' +
-          '<button type="button" class="p-chip surg-ext-tall" onclick="pickSurgItem(\'Ext\',30)">Ext</button>' +
-          '<button type="button" class="p-chip sub" style="text-align:center;" ' +
-          'onclick="appendSubToTx(\'+剥離\')">+剥離</button>' +
-          '<button type="button" class="p-chip sub" style="text-align:center;" ' +
-          'onclick="appendSubToTx(\'+全部\')">+全部</button>' +
-          '<button type="button" class="p-chip" style="text-align:center;" ' +
-          'onclick="pickSurgItem(\'残根Ext\',30)">残根Ext</button>' +
+      var rowSub =
+        '<div class="surg-3col-grid">' +
+          '<button type="button" class="p-chip sub" style="text-align:center;" onclick="appendSubToTx(\'+切開\')">+切開</button>' +
+          '<button type="button" class="p-chip sub" style="text-align:center;" onclick="appendSubToTx(\'+剥離\')">+剥離</button>' +
+          '<button type="button" class="p-chip sub" style="text-align:center;" onclick="appendSubToTx(\'+全部\')">+全部</button>' +
+        '</div>';
+      var rowBig =
+        '<div class="surg-3col-grid">' +
+          '<button type="button" class="p-chip sq-tall-btn" style="font-size:15px; font-weight:900;" onclick="pickSurgItem(\'Ext\',30)">Ext</button>' +
+          '<button type="button" class="p-chip sq-tall-btn" style="font-weight:900;" onclick="pickSurgItem(\'水平埋伏Ext\',30)">水平埋伏<br>Ext</button>' +
+          '<button type="button" class="p-chip sq-tall-btn" style="font-size:14px; font-weight:900;" onclick="pickSurgItem(\'apico\',30)">apico</button>' +
+        '</div>';
+      var rowMid =
+        '<div class="surg-3col-grid" style="margin-bottom:10px;">' +
+          '<button type="button" class="p-chip" style="text-align:center;" onclick="pickSurgItem(\'残根Ext\',30)">残根Ext</button>' +
+          '<button type="button" class="p-chip" style="text-align:center;" onclick="pickSurgItem(\'切開\',30)">切開</button>' +
+          '<button type="button" class="p-chip" style="text-align:center;" onclick="pickSurgItem(\'掻爬\',30)">掻爬</button>' +
         '</div>';
       var restBtns = list.map(function(p) {
         var minTag = (p.min && p.min !== 30) ? (" (" + p.min + ")") : "";
-        return '<button type="button" class="p-chip" style="text-align:center;" ' +
-          'onclick="pickSurgItem(\'' + p.name + '\',' + p.min + ')">' +
+        return '<button type="button" class="p-chip" style="text-align:center;" onclick="pickSurgItem(\'' + p.name + '\',' + p.min + ')">' +
           p.name + minTag + '</button>';
       }).join("");
       document.getElementById("preset-area").innerHTML =
-        topGrid + '<div class="rct-2col-grid">' + restBtns + '</div>';
+        rowSub + rowBig + rowMid + '<div class="rct-2col-grid">' + restBtns + '</div>';
     }
     function pickSurgItem(name, minVal) {
       if (partInputTarget !== "explain") {
@@ -1413,6 +1457,45 @@
         setNextRole("DR");
       }
       setNextTx(name);
+    }
+    function renderDeMatrix() {
+      var list = Reflect.get(PRESETS, "de") || new Array();
+      function db(idx, extraCls) {
+        var p = list.at(idx);
+        if (!p) return "";
+        var minTag = (p.min && p.min !== 30) ? (" (" + p.min + ")") : "";
+        var cls = "p-chip" + (extraCls ? (" " + extraCls) : "");
+        return '<button type="button" class="' + cls + '" onclick="applyPreset(\'de\',' + idx + ')">' +
+          p.name + minTag + '</button>';
+      }
+      document.getElementById("preset-area").innerHTML =
+        '<div style="margin-bottom:6px;">' + db(0, "") + '</div>' +
+        '<div class="de-4col-grid" style="margin-bottom:12px;">' +
+          '<div class="de-col-stack">' + db(1, "sq-tall-btn") + db(2, "sq-tall-btn") + '</div>' +
+          '<div>' + db(3, "sq-tall-btn") + '</div>' +
+          '<div class="de-col-stack">' + db(4, "sq-tall-btn") + db(5, "sq-tall-btn") + '</div>' +
+          '<div>' + db(6, "sq-tall-btn") + '</div>' +
+        '</div>' +
+        '<div class="v-stack">' +
+          '<div style="width:55%;">' + db(7, "") + '</div>' +
+          '<div style="width:78%;">' + db(8, "") + '</div>' +
+          '<div style="width:55%;">' + db(9, "") + '</div>' +
+        '</div>' +
+        '<div id="cat-opt-area" style="display:none; margin-top:6px;"></div>';
+    }
+    function renderTmjMatrix() {
+      var list = Reflect.get(PRESETS, "tmj") || new Array();
+      function tb(idx) {
+        var p = list.at(idx);
+        if (!p) return "";
+        var minTag = (p.min && p.min !== 30) ? (" (" + p.min + ")") : "";
+        return '<button type="button" class="p-chip sq-tall-btn" onclick="applyPreset(\'tmj\',' + idx + ')">' +
+          p.name + minTag + '</button>';
+      }
+      document.getElementById("preset-area").innerHTML =
+        '<div class="tmj-3col-grid">' + tb(0) + tb(1) + tb(2) + '</div>' +
+        '<div class="tmj-2col-grid">' + tb(3) + tb(4) + '</div>' +
+        '<div class="tmj-2col-grid">' + tb(5) + tb(6) + '</div>';
     }
     function pickDokokaNanika(btnEl) {
       currentCat = "dokoka";
@@ -1449,6 +1532,8 @@
       if (cat === "pro") { renderProMatrix(); return; }
       if (cat === "rct") { renderRctMatrix(); return; }
       if (cat === "surg") { renderSurgMatrix(); return; }
+      if (cat === "de") { renderDeMatrix(); return; }
+      if (cat === "tmj") { renderTmjMatrix(); return; }
       var list = Reflect.get(PRESETS, cat) || new Array();
       if (cat === "dh") {
         var dhBtns = list.map(function(p, i) {
@@ -1458,9 +1543,6 @@
         document.getElementById("preset-area").innerHTML = '<div class="dh-2col-grid">' + dhBtns + '</div>';
         return;
       }
-      var optHolder = (cat === "de")
-        ? '<div id="cat-opt-area" style="display:none; margin-top:6px;"></div>'
-        : '';
       document.getElementById("preset-area").innerHTML =
         '<div class="v-stack">' + list.map(function(p, i) {
           var minTag = (p.min && p.min !== 30) ? (" (" + p.min + ")") : "";
@@ -1468,7 +1550,7 @@
             (p.dh ? ' dh' : '') + (p.sub ? ' sub' : '') +
             '" onclick="applyPreset(\'' + cat + '\',' + i + ')">' +
             p.name + minTag + '</button>';
-        }).join("") + '</div>' + optHolder;
+        }).join("") + '</div>';
     }
     function applyPreset(cat, idx) {
       var list = Reflect.get(PRESETS, cat) || new Array();
@@ -1548,8 +1630,6 @@
       ex.value = ex.value.trim() ? (ex.value.trim() + "\n" + plan) : plan;
       setPartInputTarget("explain");
     }
-
-
 
 
     
