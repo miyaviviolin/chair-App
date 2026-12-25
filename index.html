@@ -33,17 +33,20 @@
   <style>
     * { box-sizing: border-box; font-family: sans-serif; }
     html, body { margin: 0; padding: 0; background: #ebf4ff; color: #1a365d;
-                 min-height: 100%; overflow-y: auto;
+                 height: 100vh; overflow: hidden;
                  touch-action: manipulation; }
     body { padding: 8px; display: flex; justify-content: center; }
-    .box { width: 100%; max-width: 1440px; display: flex;
-           flex-direction: column; background: #f0f7ff; border-radius: 18px;
+    .box { width: 100%; max-width: 1440px; height: calc(100vh - 16px);
+           display: flex; flex-direction: column; overflow: hidden;
+           background: #f0f7ff; border-radius: 18px;
            padding: 10px 14px;
            box-shadow: 8px 8px 16px #c3d5e8, -8px -8px 16px #ffffff; }
-    .top-bar { display: flex; justify-content: space-between;
-               align-items: center; flex-wrap: wrap; gap: 8px;
+    .top-bar { display: flex; justify-content: flex-start;
+               align-items: center; flex-wrap: wrap; gap: 6px;
                margin-bottom: 8px; padding-bottom: 8px;
-               border-bottom: 2px solid #bee3f8; }
+               border-bottom: 2px solid #bee3f8; flex-shrink: 0; }
+    .main-scroll { flex: 1; min-height: 0; overflow-y: auto;
+                   padding-right: 2px; }
     .title-pill { display: inline-flex; align-items: center;
                   background: linear-gradient(135deg, #2b6cb0, #1a365d);
                   color: #fff; padding: 6px 14px; border-radius: 0;
@@ -63,7 +66,7 @@
                  border-color: #285e61 !important; color: #fff !important; }
     .btn-orange { background: #dd6b20 !important;
                   border-color: #c05621 !important; color: #fff !important; }
-    .btn-top-refresh { padding: 8px 14px !important; font-size: 14px !important;
+    .btn-top-refresh { padding: 7px 14px !important; font-size: 14px !important;
                        border-radius: 11px !important; font-weight: 900 !important;
                        background: linear-gradient(180deg, #ffffff 0%, #dbeafe 100%) !important;
                        color: #1e40af !important; border: 2px solid #3b82f6 !important;
@@ -378,58 +381,54 @@
 <body>
   <div class="box">
     <div class="top-bar">
-      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-        <span class="title-pill">診療室サポート（Dr枠）</span>
-        <button type="button" class="btn" style="padding:6px 10px; font-size:13px;"
-          onclick="shiftDate(-1)">◀ 前日</button>
-        <span class="date-pill" id="cur-date-disp">読み込み中...</span>
-        <button type="button" class="btn" style="padding:6px 10px; font-size:13px;"
-          onclick="shiftDate(1)">翌日 ▶</button>
-        <button type="button" class="btn btn-primary"
-          style="padding:6px 10px; font-size:12.5px;" onclick="jumpToday()">本日</button>
-        <span id="day-badge"
-          style="display:none; font-weight:900; font-size:13px; padding:5px 10px;
-                 border-radius:8px; background:#fff5f5; color:#e53e3e;
-                 border:1px solid #feb2b2;"></span>
-        <span id="dr-pt-badge"
-          style="font-weight:900; font-size:13px; padding:6px 10px; border-radius:9px;
-                 background:#fff; color:#2b6cb0; border:1.5px solid #90cdf4;">Dr担当 0名</span>
-      </div><!-- close top-bar-left -->
-      <div style="display:flex; align-items:center; gap:8px;">
-        <span style="font-size:11.5px; font-weight:bold; color:#4a5568;">
-          ※受付で来院済（ID緑背景）の枠をタップで診察画面を開きます
-        </span>
-        <button type="button" class="btn btn-top-refresh" id="manual-refresh-btn"
-          onclick="manualRefreshRoomBoard()">🔄 更新</button>
-      </div><!-- close top-bar-right -->
+      <span class="title-pill">診療室サポート（Dr枠）</span>
+      <button type="button" class="btn" style="padding:6px 10px; font-size:13px;"
+        onclick="shiftDate(-1)">◀ 前日</button>
+      <span class="date-pill" id="cur-date-disp">読み込み中...</span>
+      <button type="button" class="btn" style="padding:6px 10px; font-size:13px;"
+        onclick="shiftDate(1)">翌日 ▶</button>
+      <button type="button" class="btn btn-primary"
+        style="padding:6px 10px; font-size:12.5px;" onclick="jumpToday()">本日</button>
+      <span id="day-badge"
+        style="display:none; font-weight:900; font-size:13px; padding:5px 10px;
+               border-radius:8px; background:#fff5f5; color:#e53e3e;
+               border:1px solid #feb2b2;"></span>
+      <span id="dr-pt-badge"
+        style="font-weight:900; font-size:13px; padding:6px 10px; border-radius:9px;
+               background:#fff; color:#2b6cb0; border:1.5px solid #90cdf4;">Dr担当 0名</span>
+      <button type="button" class="btn btn-top-refresh" id="manual-refresh-btn"
+        onclick="manualRefreshRoomBoard()">🔄 更新</button>
     </div><!-- close top-bar -->
-    <div class="info-strip">
-      <div class="info-card memo-card">
-        <div class="info-card-title"><span>📌 本日の申し送り・年休スタッフ</span></div>
-        <div id="day-memo-disp" style="font-weight:900; color:#744210; margin-bottom:3px;">なし</div>
-        <div id="leave-info-disp"></div>
-      </div><!-- close info-card-memo -->
-      <div class="info-card">
-        <div class="info-card-title">
-          <span>📢 本日の伝達事項（閲覧専用）</span>
-          <span id="memo-cnt-badge">0件</span>
-        </div><!-- close info-card-title -->
-        <div id="today-memos-disp"><span style="color:#718096;">本日の伝達事項はありません</span></div>
-      </div><!-- close info-card-today -->
-    </div><!-- close info-strip -->
+    <div class="main-scroll">
+      <div class="info-strip">
+        <div class="info-card memo-card">
+          <div class="info-card-title"><span>📌 本日の申し送り・年休スタッフ</span></div>
+          <div id="day-memo-disp" style="font-weight:900; color:#744210; margin-bottom:3px;">なし</div>
+          <div id="leave-info-disp"></div>
+        </div><!-- close info-card-memo -->
+        <div class="info-card">
+          <div class="info-card-title">
+            <span>📢 本日の伝達事項（閲覧専用）</span>
+            <span id="memo-cnt-badge">0件</span>
+          </div><!-- close info-card-title -->
+          <div id="today-memos-disp"><span style="color:#718096;">本日の伝達事項はありません</span></div>
+        </div><!-- close info-card-today -->
+      </div><!-- close info-strip -->
 
-    <div id="status" style="color:#e53e3e; font-size:12px; font-weight:bold; text-align:center;"></div>
-    <div class="board-wrap" id="board-wrap"></div>
+      <div id="status" style="color:#e53e3e; font-size:12px; font-weight:bold; text-align:center;"></div>
+      <div class="board-wrap" id="board-wrap"></div>
 
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:4px;">
-      <div style="width:90px;"></div>
-      <div style="font-size:11.5px; color:#5a7594; font-weight:bold;">
-        Ver.1.9.5　© 2026 Fukui Dental Clinic. All Rights Reserved.
-      </div>
-      <button type="button" class="btn" style="padding:4px 9px; font-size:11.5px;"
-        onclick="openClinicReauth()">🔑 再認証</button>
-    </div><!-- close footer-bar -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:4px;">
+        <div style="width:90px;"></div>
+        <div style="font-size:11.5px; color:#5a7594; font-weight:bold;">
+          Ver.1.9.6　© 2026 Fukui Dental Clinic. All Rights Reserved.
+        </div>
+        <button type="button" class="btn" style="padding:4px 9px; font-size:11.5px;"
+          onclick="openClinicReauth()">🔑 再認証</button>
+      </div><!-- close footer-bar -->
+    </div><!-- close main-scroll -->
   </div><!-- close box -->
+
 
 
 
@@ -989,7 +988,7 @@
       rct: new Array(
         { name: "抜髄", min: 30 }, { name: "感根処", min: 30 },
         { name: "RCT", min: 30 }, { name: "RCT②", min: 10 },
-        { name: "できればRCF", min: 30 },
+        { name: "WSD", min: 30 }, { name: "できればRCF", min: 30 },
         { name: "CR", min: 30 }, { name: "C処", min: 30 },
         { name: "ムシバ", min: 30 }, { name: "治療", min: 30 }
       ),
@@ -1263,6 +1262,7 @@
 
 
 
+
     // ここから c-10
     // ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
     function setNextRole(role) {
@@ -1311,7 +1311,6 @@
       if (!cur) setNextTx(tagTxt);
       else if (cur.indexOf(tagTxt) === -1) el.value = cur + " " + tagTxt;
     }
-
     function renderProMatrix() {
       function b(col, val, lbl, extraCls) {
         var cur = Reflect.get(proSel, col) || "";
@@ -1352,7 +1351,6 @@
             '</div></div>' +
         '</div>';
     }
-
     function pickPro(col, val) {
       var curV = Reflect.get(proSel, col) || "";
       if (col === "item" && (val === "ファイバーコア" || val === "Tec")) {
@@ -1384,12 +1382,13 @@
         return '<button type="button" class="' + cls +
           '" onclick="pickRctPre(\'' + val + '\')">' + lbl + '</button>';
       }
-      function ib(val, minVal, extraCls) {
+      function ib(val, minVal, extraCls, extraStyle) {
         var favCls = (val === "RCT" || val === "CR") ? " btn-fav" : "";
         var cls = "p-chip" + (rctSel.item === val ? " active-chip" : "") + favCls + (extraCls ? " " + extraCls : "");
         var minTag = (minVal && minVal !== 30) ? (" (" + minVal + ")") : "";
-        return '<button type="button" class="' + cls +
-          '" onclick="pickRctItem(\'' + val + '\',' + minVal + ')">' +
+        var stAttr = extraStyle ? (' style="' + extraStyle + '"') : '';
+        return '<button type="button" class="' + cls + '"' + stAttr +
+          ' onclick="pickRctItem(\'' + val + '\',' + minVal + ')">' +
           val + minTag + '</button>';
       }
       document.getElementById("preset-area").innerHTML =
@@ -1403,18 +1402,20 @@
           '</div>' +
           '<div class="pro-v-group"><div class="pro-v-lbl">② 処置メニュー</div>' +
             '<div class="rct-4col-grid" style="margin-bottom:5px;">' +
-              ib("抜髄", 30, "sq-tall-btn") + ib("感根処", 30, "sq-tall-btn") +
-              ib("RCT②", 10, "sq-tall-btn") + ib("RCT", 30, "sq-tall-btn") +
+              ib("抜髄", 30, "sq-tall-btn", "") + ib("感根処", 30, "sq-tall-btn", "") +
+              ib("RCT②", 10, "sq-tall-btn", "") + ib("RCT", 30, "sq-tall-btn", "") +
             '</div>' +
-            '<div class="rct-rcf-row" style="margin-bottom:10px;">' + ib("できればRCF", 30, "rct-rcf-btn") + '</div>' +
+            '<div class="rct-4col-grid" style="margin-bottom:10px;">' +
+              ib("WSD", 30, "", "text-align:center;") +
+              ib("できればRCF", 30, "", "grid-column: 2 / 5; text-align:center;") +
+            '</div>' +
             '<div class="rct-4col-grid">' +
-              ib("CR", 30, "sq-tall-btn") + ib("C処", 30, "sq-tall-btn") +
-              ib("ムシバ", 30, "sq-tall-btn") + ib("治療", 30, "sq-tall-btn") +
+              ib("CR", 30, "sq-tall-btn", "") + ib("C処", 30, "sq-tall-btn", "") +
+              ib("ムシバ", 30, "sq-tall-btn", "") + ib("治療", 30, "sq-tall-btn", "") +
             '</div>' +
           '</div>' +
         '</div>';
     }
-
     function pickRctPre(val) {
       rctSel.pre = (rctSel.pre === val && val !== "") ? "" : val;
       var p = new Array(rctSel.pre, rctSel.item).filter(Boolean);
@@ -1483,7 +1484,6 @@
       }
       setNextTx(name);
     }
-
     function renderDeMatrix() {
       var list = Reflect.get(PRESETS, "de") || new Array();
       function db(idx, extraCls) {
@@ -1545,7 +1545,6 @@
       }
       setNextTx("どこかなにか");
     }
-
     function switchCat(cat, btnEl) {
       if (cat === "dokoka") {
         pickDokokaNanika(btnEl || document.getElementById("tab-dokoka"));
@@ -1661,6 +1660,7 @@
       ex.value = ex.value.trim() ? (ex.value.trim() + "\n" + plan) : plan;
       setPartInputTarget("explain");
     }
+
 
 
 
