@@ -393,6 +393,7 @@
           onclick="manualRefreshRoomBoard()">🔄 更新</button>
       </div><!-- close top-bar-right -->
     </div><!-- close top-bar -->
+
     <div class="info-strip">
       <div class="info-card memo-card">
         <div class="info-card-title"><span>📌 本日の申し送り・年休スタッフ</span></div>
@@ -414,12 +415,13 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding-top:4px;">
       <div style="width:90px;"></div>
       <div style="font-size:11.5px; color:#5a7594; font-weight:bold;">
-        Ver.1.9.1　© 2026 Fukui Dental Clinic. All Rights Reserved.
+        Ver.1.9.3　© 2026 Fukui Dental Clinic. All Rights Reserved.
       </div>
       <button type="button" class="btn" style="padding:4px 9px; font-size:11.5px;"
         onclick="openClinicReauth()">🔑 再認証</button>
     </div><!-- close footer-bar -->
   </div><!-- close box -->
+
 
 
 
@@ -1299,6 +1301,7 @@
       if (!cur) setNextTx(tagTxt);
       else if (cur.indexOf(tagTxt) === -1) el.value = cur + " " + tagTxt;
     }
+
     function renderProMatrix() {
       function b(col, val, lbl, extraCls) {
         var cur = Reflect.get(proSel, col) || "";
@@ -1308,7 +1311,8 @@
         } else {
           isAct = (cur === val);
         }
-        var cls = "pro-btn" + (isAct ? " active" : "") + (extraCls ? " " + extraCls : "");
+        var favCls = (col === "item" && (val === "CAD In" || val === "CAD 冠" || val === "Tec")) ? " btn-fav" : "";
+        var cls = "pro-btn" + (isAct ? " active" : "") + favCls + (extraCls ? " " + extraCls : "");
         return '<button type="button" class="' + cls +
           '" onclick="pickPro(\'' + col + '\',\'' + val + '\')">' +
           (lbl || val || '―') + '</button>';
@@ -1338,6 +1342,7 @@
             '</div></div>' +
         '</div>';
     }
+
     function pickPro(col, val) {
       var curV = Reflect.get(proSel, col) || "";
       if (col === "item" && (val === "ファイバーコア" || val === "Tec")) {
@@ -1370,7 +1375,8 @@
           '" onclick="pickRctPre(\'' + val + '\')">' + lbl + '</button>';
       }
       function ib(val, minVal, extraCls) {
-        var cls = "p-chip" + (rctSel.item === val ? " active-chip" : "") + (extraCls ? " " + extraCls : "");
+        var favCls = (val === "RCT" || val === "CR") ? " btn-fav" : "";
+        var cls = "p-chip" + (rctSel.item === val ? " active-chip" : "") + favCls + (extraCls ? " " + extraCls : "");
         var minTag = (minVal && minVal !== 30) ? (" (" + minVal + ")") : "";
         return '<button type="button" class="' + cls +
           '" onclick="pickRctItem(\'' + val + '\',' + minVal + ')">' +
@@ -1398,6 +1404,7 @@
           '</div>' +
         '</div>';
     }
+
     function pickRctPre(val) {
       rctSel.pre = (rctSel.pre === val && val !== "") ? "" : val;
       var p = new Array(rctSel.pre, rctSel.item).filter(Boolean);
@@ -1421,6 +1428,7 @@
     }
     function renderSurgMatrix() {
       var list = Reflect.get(PRESETS, "surg") || new Array();
+      var impFavs = new Array("1次Ope", "上部構造imp", "上部構造set", "Simplant説明");
       var rowSub =
         '<div class="surg-3col-grid">' +
           '<button type="button" class="p-chip sub" style="text-align:center;" onclick="appendSubToTx(\'+切開\')">+切開</button>' +
@@ -1429,13 +1437,13 @@
         '</div>';
       var rowBig =
         '<div class="surg-3col-grid">' +
-          '<button type="button" class="p-chip sq-tall-btn" style="font-size:15px; font-weight:900;" onclick="pickSurgItem(\'Ext\',30)">Ext</button>' +
+          '<button type="button" class="p-chip sq-tall-btn btn-fav" style="font-size:15px; font-weight:900;" onclick="pickSurgItem(\'Ext\',30)">Ext</button>' +
           '<button type="button" class="p-chip sq-tall-btn" style="font-weight:900;" onclick="pickSurgItem(\'水平埋伏Ext\',30)">水平埋伏<br>Ext</button>' +
           '<button type="button" class="p-chip sq-tall-btn" style="font-size:14px; font-weight:900;" onclick="pickSurgItem(\'apico\',30)">apico</button>' +
         '</div>';
       var rowMid =
         '<div class="surg-3col-grid" style="margin-bottom:6px;">' +
-          '<button type="button" class="p-chip" style="text-align:center;" onclick="pickSurgItem(\'残根Ext\',30)">残根Ext</button>' +
+          '<button type="button" class="p-chip btn-fav" style="text-align:center;" onclick="pickSurgItem(\'残根Ext\',30)">残根Ext</button>' +
           '<button type="button" class="p-chip" style="text-align:center;" onclick="pickSurgItem(\'切開\',30)">切開</button>' +
           '<button type="button" class="p-chip" style="text-align:center;" onclick="pickSurgItem(\'掻爬\',30)">掻爬</button>' +
         '</div>';
@@ -1444,7 +1452,8 @@
           'インプラント' +
         '</div>';
       var restBtns = list.map(function(p) {
-        return '<button type="button" class="p-chip" ' +
+        var favCls = (impFavs.indexOf(p.name) !== -1) ? " btn-fav" : "";
+        return '<button type="button" class="p-chip' + favCls + '" ' +
           'style="min-width:0; text-align:center; padding:6px 3px; font-size:11.5px; white-space:normal; line-height:1.15;" ' +
           'onclick="pickSurgItem(\'' + p.name + '\',' + p.min + ')">' +
           p.name + '</button>';
@@ -1464,13 +1473,15 @@
       }
       setNextTx(name);
     }
+
     function renderDeMatrix() {
       var list = Reflect.get(PRESETS, "de") || new Array();
       function db(idx, extraCls) {
         var p = list.at(idx);
         if (!p) return "";
+        var favCls = (p.name === "PD-Cimp" || p.name === "完成" || p.name === "Adj") ? " btn-fav" : "";
         var minTag = (p.min && p.min !== 30) ? (" (" + p.min + ")") : "";
-        var cls = "p-chip" + (extraCls ? (" " + extraCls) : "");
+        var cls = "p-chip" + favCls + (extraCls ? (" " + extraCls) : "");
         return '<button type="button" class="' + cls + '" onclick="applyPreset(\'de\',' + idx + ')">' +
           p.name + minTag + '</button>';
       }
@@ -1494,8 +1505,9 @@
       function tb(idx) {
         var p = list.at(idx);
         if (!p) return "";
+        var favCls = (p.name === "副子imp" || p.name === "副子set") ? " btn-fav" : "";
         var minTag = (p.min && p.min !== 30) ? (" (" + p.min + ")") : "";
-        return '<button type="button" class="p-chip sq-tall-btn" onclick="applyPreset(\'tmj\',' + idx + ')">' +
+        return '<button type="button" class="p-chip sq-tall-btn' + favCls + '" onclick="applyPreset(\'tmj\',' + idx + ')">' +
           p.name + minTag + '</button>';
       }
       document.getElementById("preset-area").innerHTML =
@@ -1523,6 +1535,7 @@
       }
       setNextTx("どこかなにか");
     }
+
     function switchCat(cat, btnEl) {
       if (cat === "dokoka") {
         pickDokokaNanika(btnEl || document.getElementById("tab-dokoka"));
@@ -1543,7 +1556,8 @@
       var list = Reflect.get(PRESETS, cat) || new Array();
       if (cat === "dh") {
         var dhBtns = list.map(function(p, i) {
-          var cls = "p-chip" + (p.dh ? " dh" : "") + (p.sub ? " sub" : "");
+          var favCls = (p.name === "メンテ" || p.name === "F") ? " btn-fav" : "";
+          var cls = "p-chip" + (p.dh ? " dh" : "") + (p.sub ? " sub" : "") + favCls;
           return '<button type="button" class="' + cls + '" onclick="applyPreset(\'dh\',' + i + ')">' + p.name + '</button>';
         }).join("");
         document.getElementById("preset-area").innerHTML = '<div class="dh-2col-grid">' + dhBtns + '</div>';
@@ -1552,8 +1566,9 @@
       document.getElementById("preset-area").innerHTML =
         '<div class="v-stack">' + list.map(function(p, i) {
           var minTag = (p.min && p.min !== 30) ? (" (" + p.min + ")") : "";
+          var favCls = (cat === "short" && (p.name === "Hys処" || p.name === "ようす")) ? " btn-fav" : "";
           return '<button type="button" class="p-chip' +
-            (p.dh ? ' dh' : '') + (p.sub ? ' sub' : '') +
+            (p.dh ? ' dh' : '') + (p.sub ? ' sub' : '') + favCls +
             '" onclick="applyPreset(\'' + cat + '\',' + i + ')">' +
             p.name + minTag + '</button>';
         }).join("") + '</div>';
@@ -1636,6 +1651,7 @@
       ex.value = ex.value.trim() ? (ex.value.trim() + "\n" + plan) : plan;
       setPartInputTarget("explain");
     }
+
 
 
     
