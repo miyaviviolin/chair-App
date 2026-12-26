@@ -422,14 +422,12 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; padding-top:4px; flex-shrink:0;">
       <div style="width:90px;"></div>
       <div style="font-size:11.5px; color:#5a7594; font-weight:bold;">
-        Ver.1.9.7　© 2026 Fukui Dental Clinic. All Rights Reserved.
+        Ver.1.9.9　© 2026 Fukui Dental Clinic. All Rights Reserved.
       </div>
       <button type="button" class="btn" style="padding:4px 9px; font-size:11.5px;"
         onclick="openClinicReauth()">🔑 再認証</button>
     </div><!-- close footer-bar -->
   </div><!-- close box -->
-
-
 
 
 
@@ -1028,7 +1026,7 @@
         { name: "生切", min: 30 }, { name: "RCT②", min: 10 },
         { name: "根充", min: 30 }, { name: "CR", min: 30 },
         { name: "インレーimp", min: 30 }, { name: "インレーset", min: 30 },
-        { name: "抜いてほしい", min: 30 }
+        { name: "抜いてほしい", min: 30 }, { name: "グラグラ", min: 15 }
       )
     };
     var isImplant1stMode = false;
@@ -1263,7 +1261,6 @@
 
 
 
-
     // ここから c-10
     // ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
     function setNextRole(role) {
@@ -1454,10 +1451,14 @@
           '<button type="button" class="p-chip sq-tall-btn" style="font-size:14px; font-weight:900;" onclick="pickSurgItem(\'apico\',30)">apico</button>' +
         '</div>';
       var rowMid =
-        '<div class="surg-3col-grid" style="margin-bottom:6px;">' +
+        '<div class="surg-3col-grid">' +
           '<button type="button" class="p-chip btn-fav" style="text-align:center;" onclick="pickSurgItem(\'残根Ext\',30)">残根Ext</button>' +
           '<button type="button" class="p-chip" style="text-align:center;" onclick="pickSurgItem(\'切開\',30)">切開</button>' +
           '<button type="button" class="p-chip" style="text-align:center;" onclick="pickSurgItem(\'掻爬\',30)">掻爬</button>' +
+        '</div>';
+      var rowMid2 =
+        '<div class="surg-3col-grid" style="margin-bottom:6px;">' +
+          '<button type="button" class="p-chip" style="text-align:center;" onclick="pickSurgItem(\'Tcガーゼ\',10)">Tcガーゼ</button>' +
         '</div>';
       var impTitle =
         '<div style="font-size:11.5px; font-weight:900; color:#2b6cb0; margin:4px 0 4px 2px;">' +
@@ -1471,7 +1472,7 @@
           p.name + '</button>';
       }).join("");
       document.getElementById("preset-area").innerHTML =
-        rowSub + rowBig + rowMid + impTitle +
+        rowSub + rowBig + rowMid + rowMid2 + impTitle +
         '<div class="rct-2col-grid" style="min-width:0;">' + restBtns + '</div>';
     }
     function pickSurgItem(name, minVal) {
@@ -1573,6 +1574,22 @@
         document.getElementById("preset-area").innerHTML = '<div class="dh-2col-grid">' + dhBtns + '</div>';
         return;
       }
+      if (cat === "dec") {
+        var topDec = list.slice(0, 6).map(function(p, i) {
+          var minTag = (p.min && p.min !== 30) ? (" (" + p.min + ")") : "";
+          return '<button type="button" class="p-chip" onclick="applyPreset(\'dec\',' + i + ')">' +
+            p.name + minTag + '</button>';
+        }).join("");
+        var botDec = list.slice(6).map(function(p, idx) {
+          var realI = idx + 6;
+          return '<button type="button" class="p-chip" style="text-align:center;" onclick="applyPreset(\'dec\',' + realI + ')">' +
+            p.name + '</button>';
+        }).join("");
+        document.getElementById("preset-area").innerHTML =
+          '<div class="v-stack" style="margin-bottom:6px;">' + topDec + '</div>' +
+          '<div class="rct-2col-grid">' + botDec + '</div>';
+        return;
+      }
       document.getElementById("preset-area").innerHTML =
         '<div class="v-stack">' + list.map(function(p, i) {
           var minTag = (p.min && p.min !== 30) ? (" (" + p.min + ")") : "";
@@ -1661,6 +1678,7 @@
       ex.value = ex.value.trim() ? (ex.value.trim() + "\n" + plan) : plan;
       setPartInputTarget("explain");
     }
+
 
 
 
